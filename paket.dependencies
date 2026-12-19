@@ -1,0 +1,11 @@
+source https://api.nuget.org/v3/index.json
+
+storage: none
+strategy: min
+lowest_matching: true
+copy_local: true
+specific_version: false
+framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows
+
+nuget System.Memory 4.6.3
+nuget System.ValueTuple 4.6.2
