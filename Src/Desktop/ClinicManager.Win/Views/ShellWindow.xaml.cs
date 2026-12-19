@@ -10,7 +10,6 @@ public partial class ShellWindow : Window
     public ShellWindow()
     {
         InitializeComponent();
-        DataContext = new ShellWindowViewModel(
-            new MainViewModel(new Clinic("Your Clinic")));
+        DataContext = new ShellWindowViewModel(new MainViewModel(new Clinic("Your Clinic")));
     }
 }

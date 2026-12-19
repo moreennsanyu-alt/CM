@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
@@ -13,5 +12,4 @@
     <ProjectReference Include="..\ClinicManager.Core\ClinicManager.Core.csproj" />
     <ProjectReference Include="..\ClinicManager.Presentation\ClinicManager.Presentation.csproj" />
   </ItemGroup>
-
 </Project>
