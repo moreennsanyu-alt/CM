@@ -1,4 +1,4 @@
-name: Format XAML
+name: Format Code
 
 on:
   workflow_dispatch:
@@ -22,6 +22,12 @@ jobs:
 
       - name: Install XAML Styler
         run: dotnet tool install --global XamlStyler.Console
+
+      - name: Install CSharpier
+        run: dotnet tool install --global csharpier
+
+      - name: Format C#
+        run: dotnet csharpier format .
 
       - name: Format XAML
         run: |
