@@ -1,12 +1,6 @@
 name: Format XAML
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - '**/*.xaml'
-      - 'Settings.XamlStyler'
   workflow_dispatch:
 
 permissions:
