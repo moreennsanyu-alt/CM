@@ -1,0 +1,16 @@
+STORAGE: NONE
+STRATEGY: MIN
+LOWEST_MATCHING: TRUE
+COPY-LOCAL: TRUE
+SPECIFIC-VERSION: FALSE
+RESTRICTION: || (== net11.0) (== net11.0-windows7.0) (== netstandard2.0) (== netstandard2.1)
+NUGET
+  remote: https://api.nuget.org/v3/index.json
+    System.Buffers (4.6.1) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+    System.Memory (4.6.3)
+      System.Buffers (>= 4.6.1) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+      System.Numerics.Vectors (>= 4.6.1) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+    System.Numerics.Vectors (4.6.1) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+    System.Runtime.CompilerServices.Unsafe (6.1.2) - restriction: || (&& (== net11.0-windows7.0) (>= net462)) (&& (== net11.0-windows7.0) (< netcoreapp2.1) (< netstandard2.1)) (== netstandard2.0)
+    System.ValueTuple (4.6.2)
