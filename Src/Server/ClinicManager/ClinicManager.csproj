@@ -16,14 +16,6 @@
     <Using Include="ServiceStack" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="ServiceStack" Version="10.*" />
-    <PackageReference Include="ServiceStack.Extensions" Version="10.*" />
-    <PackageReference Include="ServiceStack.OrmLite.Sqlite.Data" Version="8.*" />
-    <PackageReference Include="ServiceStack.Server" Version="8.*" />
-    <PackageReference Include="ServiceStack.AspNetCore.OpenApi" Version="8.*" />
-    <PackageReference Include="ServiceStack.Jobs" Version="8.*" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ClinicManager.ServiceInterface\ClinicManager.ServiceInterface.csproj" />

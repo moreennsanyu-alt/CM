@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ServiceStack.Interfaces" Version="10.*" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Folder Include="Types\" />
   </ItemGroup>
 
