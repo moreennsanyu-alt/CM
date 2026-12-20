@@ -7,5 +7,28 @@ copy_local: true
 specific_version: false
 framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows
 
-nuget MSTest 4.5.2
-nuget LiveChartsCore.SkiaSharpView.WPF 2.2.0
+
+// Core
+nuget ServiceStack 10.6.0
+nuget ServiceStack.Interfaces 10.6.0
+nuget ServiceStack.Common 10.6.0
+nuget ServiceStack.Client 10.6.0
+nuget ServiceStack.HttpClient 10.6.0
+nuget ServiceStack.Text 10.6.0
+nuget ServiceStack.Server 10.6.0
+nuget ServiceStack.Kestrel 10.6.0
+nuget ServiceStack.Extensions 10.6.0
+nuget ServiceStack.Mvc 10.6.0
+nuget ServiceStack.Jobs 10.6.0
+
+// OpenAPI
+nuget ServiceStack.Api.OpenApi 10.6.0
+nuget ServiceStack.AspNetCore.OpenApi 10.6.0
+
+// OrmLite
+nuget ServiceStack.OrmLite 10.6.0
+nuget ServiceStack.OrmLite.Sqlite 10.6.0
+nuget ServiceStack.OrmLite.Sqlite.Data 10.6.0
+
+// Logging
+nuget ServiceStack.Logging.Serilog 10.6.0
