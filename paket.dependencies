@@ -7,6 +7,8 @@ copy_local: true
 specific_version: false
 framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows
 
+// System 
+nuget System.Collections.Immutable 10.0.16
 
 // Core
 nuget ServiceStack 10.6.0

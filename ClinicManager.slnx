@@ -1,13 +1,17 @@
 <Solution>
-  <Folder Name="/Src/" />
-  <Folder Name="/Src/Desktop.Tests/">
-    <Project Path="Src/Desktop.Tests/ClinicManager.Core.Tests/ClinicManager.Core.Tests.csproj" />
-    <Project Path="Src/Desktop.Tests/ClinicManager.Presentation.Tests/ClinicManager.Presentation.Tests.csproj" />
-    <Project Path="Src/Desktop.Tests/ClinicManager.Win.Tests/ClinicManager.Win.Tests.csproj" />
-  </Folder>
-  <Folder Name="/Src/Desktop/">
-    <Project Path="Src/Desktop/ClinicManager.Core/ClinicManager.Core.csproj" />
-    <Project Path="Src/Desktop/ClinicManager.Presentation/ClinicManager.Presentation.csproj" />
-    <Project Path="Src/Desktop/ClinicManager.Win/ClinicManager.Win.csproj" />
-  </Folder>
+    <Folder Name="/Src/Desktop.Tests/">
+        <Project Path="Src/Desktop.Tests/ClinicManager.E2E.Tests/ClinicManager.E2E.Tests.csproj" />
+        <Project Path="Src/Desktop.Tests/ClinicManager.Win.Tests/ClinicManager.Win.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Src/Desktop/">
+        <Project Path="Src/Desktop/ClinicManager.Win/ClinicManager.Win.csproj" />
+    </Folder>
+    <Folder Name="/Src/Server/">
+        <Project Path="Src/Server/ClinicManager/ClinicManager.csproj" />
+        <Project Path="Src/Server/ClinicManager.ServiceModel/ClinicManager.ServiceModel.csproj" />
+        <Project Path="Src/Server/ClinicManager.ServiceInterface/ClinicManager.ServiceInterface.csproj" />
+    </Folder>
+    <Folder Name="/Src/Server.Tests/">
+        <Project Path="Src/Server.Tests/ClinicManager.Tests/ClinicManager.Tests.csproj" />
+    </Folder>
 </Solution>
