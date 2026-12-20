@@ -2,3 +2,13 @@ NUnit
 NUnit3TestAdapter
 ServiceStack
 ServiceStack.Kestrel
+NetEvolve.Extensions.NUnit
+Microsoft.Testing.Extensions.HtmlReport
+Microsoft.Reactive.Testing
+Microsoft.Extensions.TimeProvider.Testing
+Microsoft.Testing.Extensions.CodeCoverage
+Moq
+NSubstitute.Analyzers.CSharp
+NSubstitute
+FluentAssertions
+NUnit.Analyzers

@@ -32,3 +32,49 @@ nuget ServiceStack.OrmLite.Sqlite.Data 10.6.0
 
 // Logging
 nuget ServiceStack.Logging.Serilog 10.6.0
+
+// Testing 
+nuget NetEvolve.Extensions.NUnit 4.0.28
+nuget Microsoft.Testing.Extensions.HtmlReport 2.5.3
+nuget Microsoft.Reactive.Testing 7.0.0
+nuget Microsoft.Extensions.TimeProvider.Testing 11.1.0
+nuget Microsoft.Testing.Extensions.CodeCoverage 18.12.0
+nuget Moq 4.21.0
+nuget NSubstitute.Analyzers.CSharp 1.0.17
+nuget NSubstitute 6.2.0
+nuget FluentAssertions 8.12.0
+nuget NUnit.Analyzers 4.16.0
+nuget NUnit3TestAdapter 6.4.0
+nuget NUnit 5.0.0
+nuget FlaUI.Window.Extensions 1.0.4
+nuget FlaUI.TestUtilities 5.0.0
+nuget FlaUI.UIA3.Signed 5.0.0
+nuget Interop.UIAutomationClient.Signed 10.19041.0
+nuget FlaUI.Core.Signed 5.0.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
