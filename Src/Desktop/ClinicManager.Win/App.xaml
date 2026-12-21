@@ -7,5 +7,7 @@
              Deactivated="Application_Deactivated"
     >
     <local:CMApplication.Resources>
+        <SolidColorBrush x:Key="RedBrush" Color="Red" />
+        <SolidColorBrush x:Key="BlackBrush" Color="Black" />
     </local:CMApplication.Resources>
 </local:CMApplication>
