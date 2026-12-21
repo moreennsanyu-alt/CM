@@ -67,4 +67,4 @@ jobs:
             ~/AppData/Local/ClinicMgr/Log/
             ~/AppData/Local/ClinicMgrSvc/Log/
             C:\temp\testsmedia\
-        if-no-files-found: ignore
+          if-no-files-found: ignore
