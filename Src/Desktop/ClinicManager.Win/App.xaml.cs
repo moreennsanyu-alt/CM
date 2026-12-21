@@ -14,6 +14,7 @@ using System.Windows.Media;
 using Container = DryIoc.Container;
 using System.Runtime;
 using ClinicManager.Win.Configuration;
+using ClinicManager.Win.Views;
 
 namespace ClinicManager.Win;
 
@@ -61,7 +62,7 @@ public partial class App : CMApplication
     }
   private static void ConfigureServices(IServiceCollection services)
     {
-        services.AddApplicationConfiguration(args, config =>
+        services.AddApplicationConfiguration(Environment.GetCommandLineArgs().Skip(1).ToArray(), config =>
 {
     if (string.IsNullOrWhiteSpace(config.LogDirectory))
         config.LogDirectory = Path.Combine(AppContext.BaseDirectory, "Log");
