@@ -48,7 +48,7 @@ nuget Microsoft.Windows.Compatibility 11.0.1
 nuget System.Collections.Immutable 11.0.1
 nuget System.Configuration.ConfigurationManager 11.0.1
 nuget System.Diagnostics.DiagnosticSource 11.0.1
-nuget System.IdentityModel.Tokens.Jwt 8.23.0
+nuget System.IdentityModel.Tokens.Jwt 8.25.0
 nuget System.Memory 4.6.3
 nuget System.Net.Http 4.3.4
 nuget System.Reflection.Metadata 11.0.1
@@ -91,7 +91,6 @@ nuget CommunityToolkit.Mvvm 8.4.2
 nuget DryIoc.Microsoft.DependencyInjection 6.2.0
 nuget FastExpressionCompiler 6.0.0
 nuget gong-wpf-dragdrop 4.0.0
-nuget Interop.UIAutomationClient.Signed 10.19041.0
 nuget Microsoft.Xaml.Behaviors.Wpf 1.1.161
 nuget WPFLocalizeExtensionEzzFork 3.10.1
 nuget XAMLMarkupExtensionsEzzFork 2.1.4
@@ -120,8 +119,6 @@ nuget Microsoft.Testing.Platform.MSBuild 2.5.3
 nuget Microsoft.Testing.Extensions.CodeCoverage 18.12.0
 nuget Microsoft.Testing.Extensions.VideoRecorder 1.0.0-alpha.26561.10
 nuget Microsoft.Testing.Extensions.HtmlReport 2.5.3
-nuget Moq 4.21.0
-nuget FluentAssertions 8.5.0
 nuget Shouldly 4.3.0
 nuget Respawn 7.0.0
 nuget Verify 33.4.0
