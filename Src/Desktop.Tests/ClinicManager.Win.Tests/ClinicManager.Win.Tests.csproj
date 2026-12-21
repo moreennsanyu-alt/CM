@@ -6,11 +6,10 @@
     <Nullable>enable</Nullable>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
-  <ItemGroup>
-    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
-  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\Desktop\ClinicManager.Win\ClinicManager.Win.csproj" />
   </ItemGroup>
+  
   <Import Project="..\..\..\.paket\Paket.Restore.targets" />
 </Project>
