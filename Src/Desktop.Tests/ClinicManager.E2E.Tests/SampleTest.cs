@@ -14,6 +14,6 @@ public class SampleTest : UITestBase
 {
     public void Test1()
     {
-        1/0;
+        throw new NotImplementedException();
     }
 }
