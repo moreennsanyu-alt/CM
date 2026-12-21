@@ -1,5 +1,5 @@
 
-namespace ClinicManager.Win;
+namespace ClinicManager.Win.Configuration;
 
 public sealed class ApplicationConfiguration
 {
