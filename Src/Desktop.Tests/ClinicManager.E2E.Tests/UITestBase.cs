@@ -12,7 +12,8 @@ namespace ClinicManager.E2E.Tests;
 
 public abstract class UITestBase : FlaUITestBase
 {
-    string ApplicationPath = $@"{BuildInfo.ArtifactsPath}\ClinicMgr.exe";
+    public static string ApplicationPath = BuildInfo.ApplicationPath;
+    
     static UITestBase()
     {
         NativeMethods.SetProcessDPIAware();
