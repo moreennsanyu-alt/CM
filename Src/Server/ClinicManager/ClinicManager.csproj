@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <PublishProfile>DefaultContainer</PublishProfile>
     <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.AspNetCore.OpenApi.Generated</InterceptorsNamespaces>
+    <AssemblyName>ClinicMgrSvr</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <ContainerLabel Include="service" Value="clinic-manager" />
