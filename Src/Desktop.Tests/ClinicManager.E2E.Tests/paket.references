@@ -10,7 +10,7 @@ NUnit.Analyzers
 NUnit3TestAdapter
 NUnit
 
-FlaUI.Window.Extensions
+//FlaUI.Window.Extensions
 FlaUI.TestUtilities
 FlaUI.UIA3.Signed
 Interop.UIAutomationClient.Signed
