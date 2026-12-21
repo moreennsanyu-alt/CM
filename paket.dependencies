@@ -55,6 +55,8 @@ nuget Interop.UIAutomationClient.Signed 10.19041.0
 nuget FlaUI.Core.Signed 5.0.0
 
 
+nuget ThisAssembly 2.1.6
+
 
 
 
