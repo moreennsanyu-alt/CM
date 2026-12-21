@@ -64,7 +64,7 @@ jobs:
           name: test-result-artifacts
           path: |
             artifacts/attachments/testresults/
-          ~/AppData/Local/ClinicMgr/Log/
-          ~/AppData/Local/ClinicMgrSvc/Log/
-          C:\temp\testsmedia\
+            ~/AppData/Local/ClinicMgr/Log/
+            ~/AppData/Local/ClinicMgrSvc/Log/
+            C:\temp\testsmedia\
         if-no-files-found: ignore
