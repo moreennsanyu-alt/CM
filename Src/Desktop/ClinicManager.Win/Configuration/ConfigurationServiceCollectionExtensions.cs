@@ -2,7 +2,7 @@ using System;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ClinicManager.Win;
+namespace ClinicManager.Win.Configuration;
 
 public static class ConfigurationServiceCollectionExtensions
 {
