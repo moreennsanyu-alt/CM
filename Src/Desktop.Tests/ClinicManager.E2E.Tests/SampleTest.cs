@@ -12,6 +12,7 @@ namespace ClinicManager.E2E.Tests;
 
 public class SampleTest : UITestBase
 {
+    [Test]
     public void Test1()
     {
         throw new NotImplementedException();
