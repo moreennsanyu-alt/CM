@@ -66,5 +66,14 @@ jobs:
             artifacts/attachments/testresults/
             ~/AppData/Local/ClinicMgr/Log/
             ~/AppData/Local/ClinicMgrSvr/Log/
+          if-no-files-found: ignore
+
+      - name: Upload test result media
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-result-media
+          path: |
             C:\temp\testsmedia\
           if-no-files-found: ignore
+          
