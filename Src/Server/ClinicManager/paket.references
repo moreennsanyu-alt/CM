@@ -5,3 +5,4 @@ ServiceStack.Server
 ServiceStack.AspNetCore.OpenApi
 ServiceStack.Jobs
 Scalar.AspNetCore
+Microsoft.AspNetCore.OpenApi
