@@ -7,10 +7,63 @@ copy_local: true
 specific_version: false
 framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows,net48
 
-// System 
-nuget System.Collections.Immutable 11.0.1
 
-// Core
+nuget Nerdbank.GitVersioning 3.10.94
+
+// ---- Microsoft.Extensions ----
+nuget Microsoft.Extensions.Caching.Memory 11.0.1
+nuget Microsoft.Extensions.Configuration 11.0.1
+nuget Microsoft.Extensions.Configuration.Binder 11.0.1
+nuget Microsoft.Extensions.Configuration.Json 11.0.1
+nuget Microsoft.Extensions.DependencyInjection 11.0.1
+nuget Microsoft.Extensions.DependencyInjection.Abstractions 11.0.1
+nuget Microsoft.Extensions.Diagnostics.HealthChecks 11.0.1
+nuget Microsoft.Extensions.Hosting 11.0.1
+nuget Microsoft.Extensions.Hosting.Abstractions 11.0.1
+nuget Microsoft.Extensions.Http 11.0.1
+nuget Microsoft.Extensions.Http.Resilience 11.0.1
+nuget Microsoft.Extensions.Logging 11.0.1
+nuget Microsoft.Extensions.Logging.Abstractions 11.0.1
+nuget Microsoft.Extensions.Logging.Console 11.0.0
+nuget Microsoft.Extensions.Options 11.0.1
+nuget Microsoft.Extensions.Options.DataAnnotations 11.0.1
+nuget Microsoft.Extensions.Primitives 11.0.1
+nuget Microsoft.Extensions.Resilience 11.0.1
+nuget Microsoft.Extensions.ApiDescription.Server 11.0.1
+nuget Microsoft.Extensions.Configuration.CommandLine 11.0.1
+nuget Microsoft.Extensions.Configuration.EnvironmentVariables 11.0.1
+nuget Microsoft.Extensions.Configuration.FileExtensions 11.0.1
+nuget Microsoft.Extensions.Configuration.UserSecrets 11.0.1
+nuget Microsoft.Extensions.Configuration.Xml 11.0.1
+nuget Microsoft.Extensions.Logging.Debug 11.0.1
+nuget Microsoft.Extensions.Options.ConfigurationExtensions 11.0.1
+nuget Microsoft.Extensions.ServiceDiscovery 11.0.1
+
+nuget SQLite3MC.PCLRaw.bundle 2.7.1
+// ---- BCL / System ----
+nuget Microsoft.Bcl.AsyncInterfaces 11.0.1
+nuget Microsoft.CodeAnalysis 5.12.0
+nuget Microsoft.VisualBasic 10.3.0
+nuget Microsoft.Windows.Compatibility 11.0.1
+nuget System.Collections.Immutable 11.0.1
+nuget System.Configuration.ConfigurationManager 11.0.1
+nuget System.Diagnostics.DiagnosticSource 11.0.1
+nuget System.IdentityModel.Tokens.Jwt 8.23.0
+nuget System.Memory 4.6.3
+nuget System.Net.Http 4.3.4
+nuget System.Reflection.Metadata 11.0.1
+nuget System.Runtime.CompilerServices.Unsafe 6.1.2
+nuget System.Security.AccessControl 6.0.1
+nuget System.Security.Cryptography.Xml 11.0.0
+nuget System.Text.Json 11.0.1
+nuget System.Text.RegularExpressions 4.3.1
+nuget System.ValueTuple 4.6.2
+
+// ---- MSBuild ----
+nuget Microsoft.Build.Tasks.Core 18.12.2
+nuget Microsoft.Build.Utilities.Core 18.12.2
+
+// ---- ServiceStack ----
 nuget ServiceStack 10.6.0
 nuget ServiceStack.Interfaces 10.6.0
 nuget ServiceStack.Common 10.6.0
@@ -22,25 +75,63 @@ nuget ServiceStack.Kestrel 10.6.0
 nuget ServiceStack.Extensions 10.6.0
 nuget ServiceStack.Mvc 10.6.0
 nuget ServiceStack.Jobs 10.6.0
-
-// OpenAPI
-nuget Scalar.AspNetCore 3.6.0
-nuget ServiceStack.OpenApi.Microsoft 10.6.0
-
-// OrmLite
+nuget ServiceStack.Logging.Serilog 10.6.0
 nuget ServiceStack.OrmLite 10.6.0
 nuget ServiceStack.OrmLite.Sqlite 10.6.0
 nuget ServiceStack.OrmLite.Sqlite.Data 10.6.0
+nuget Scalar.AspNetCore 3.6.0
+nuget ServiceStack.OpenApi.Microsoft 10.6.0
 
-// Logging
-nuget ServiceStack.Logging.Serilog 10.6.0
 
-// Testing 
-nuget NetEvolve.Extensions.NUnit 4.0.28
+// ---- WPF / MVVM ----
+nuget Prism.Core 8.1.97
+nuget Prism.DryIoc 8.1.97
+nuget Prism.Wpf 8.1.97
+nuget CommunityToolkit.Mvvm 8.4.2
+nuget DryIoc.Microsoft.DependencyInjection 6.2.0
+nuget FastExpressionCompiler 6.0.0
+nuget gong-wpf-dragdrop 4.0.0
+nuget Interop.UIAutomationClient.Signed 10.19041.0
+nuget Microsoft.Xaml.Behaviors.Wpf 1.1.161
+nuget WPFLocalizeExtensionEzzFork 3.10.1
+nuget XAMLMarkupExtensionsEzzFork 2.1.4
+
+// ---- Async ----
+nuget AsyncAwaitBestPractices 11.0.0
+nuget AsyncAwaitBestPractices.MVVM 11.0.0
+nuget AsyncKeyedLock 8.1.3
+nuget EnumerableAsyncProcessor 4.0.0
+
+// ---- Resilience ----
+nuget Polly 8.6.4
+
+// ---- Testing ----
+nuget xunit.v3 4.0.3
+nuget xunit.v3.extensibility.core 4.0.3
+nuget Xunit.DependencyInjection 12.0.1
+nuget Xunit.Combinatorial 2.2.3-alpha
+nuget Xunit.OpenCategories.V3 2.4.1.138-beta
+
+nuget Reqnroll.NUnit 3.3.3
+
+nuget Microsoft.TestPlatform.ObjectModel 18.12.0
+nuget Microsoft.Testing.Platform 2.5.3
+nuget Microsoft.Testing.Platform.MSBuild 2.5.3
+nuget Microsoft.Testing.Extensions.CodeCoverage 18.12.0
+nuget Microsoft.Testing.Extensions.VideoRecorder 1.0.0-alpha.26561.10
 nuget Microsoft.Testing.Extensions.HtmlReport 2.5.3
+nuget Moq 4.21.0
+nuget FluentAssertions 8.5.0
+nuget Shouldly 4.3.0
+nuget Respawn 7.0.0
+nuget Verify 33.4.0
+nuget Verify.XunitV3 33.4.0
+nuget DiffEngine 20.9.0
+nuget Argon 0.38.2
+nuget SimpleInfoName 3.2.1
+nuget NetEvolve.Extensions.NUnit 4.0.28
 nuget Microsoft.Reactive.Testing 7.0.0
 nuget Microsoft.Extensions.TimeProvider.Testing 11.1.0
-nuget Microsoft.Testing.Extensions.CodeCoverage 18.12.0
 nuget Moq 4.21.0
 nuget NSubstitute.Analyzers.CSharp 1.0.17
 nuget NSubstitute 6.2.0
@@ -54,18 +145,38 @@ nuget FlaUI.UIA3.Signed 5.0.0
 nuget Interop.UIAutomationClient.Signed 10.19041.0
 nuget FlaUI.Core.Signed 5.0.0
 
+// ---- Analyzers ----
+nuget AsyncFixer 2.1.0
+nuget Microsoft.VisualStudio.Threading.Analyzers 18.12.1
+nuget NetArchTest.eNhancedEdition 1.4.5
+nuget NsDepCop 3.3.0
+nuget WpfAnalyzers 4.1.1
 
+// ---- Libraries ----
+nuget Ardalis.GuardClauses 5.0.0
+nuget AutoMapper 17.0.0
+nuget FluentValidation.DependencyInjectionExtensions 12.2.0
+nuget MediatR 15.0.0
+nuget MediatR.Contracts 2.0.1
+nuget Serilog 4.4.0
+nuget Newtonsoft.Json 13.0.4
+nuget Humanizer.Core 3.0.10
+nuget Utf8StringInterpolation 1.3.2
+
+// ---- Azure ----
+nuget Azure.Extensions.AspNetCore.Configuration.Secrets 1.5.2
+nuget Azure.Identity 1.21.0
+
+// ---- Mail ----
+nuget MailKit 5.0.0
+nuget MimeKit 5.0.0
+
+// ---- API docs / PDF / SQLite / installer ----
+nuget QuestPDF 2026.9.2
+nuget Verify.QuestPDF 3.1.0
 nuget ThisAssembly 2.1.6
 nuget WixSharp_wix4 2.15.0
 nuget PolySharp 1.17.1
-
-nuget Microsoft.Extensions.Configuration.Json 11.0.1
-nuget Microsoft.Extensions.Configuration.EnvironmentVariables 11.0.1
-nuget Microsoft.Extensions.Configuration.CommandLine 11.0.1
-nuget Microsoft.Extensions.Configuration.Binder 11.0.1
-nuget Microsoft.Extensions.DependencyInjection 11.0.1
-
-
 
 
 
