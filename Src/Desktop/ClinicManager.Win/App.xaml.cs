@@ -2,11 +2,39 @@
 using System.Globalization;
 using System.Windows;
 using System.Windows.Markup;
+using System.Windows;
+using DryIoc;
+using DryIoc.Microsoft.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
+using Prism.DryIoc;
+using Prism.Ioc;
+using Prism.Regions;
+using System.Runtime.CompilerServices;
+using System.Windows.Media;
+using Container = DryIoc.Container;
+using System.Runtime;
 
 namespace ClinicManager.Win;
 
 public partial class App : CMApplication 
 { 
+  
+    static App()
+    {
+        ProfileOptimization.SetProfileRoot(AppContext.BaseDirectory);
+        ProfileOptimization.StartProfile("Startup.Profile");
+
+       // ApplicationThemeHelper.ApplicationThemeName = Theme.Win11LightName;
+       
+        PreloadThemes();
+    }
+    
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static void PreloadThemes() {
+       // SplashScreenManager.CreateThemed().ShowOnStartup();
+      //  ApplicationThemeHelper.Preload(PreloadCategories.Grid, PreloadCategories.LayoutControl);
+    }
+  
   protected override Window CreateShell() => Container.Resolve<ShellWindow>();
   
   protected override void OnStartup(StartupEventArgs e)
