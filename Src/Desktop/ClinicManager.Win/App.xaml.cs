@@ -7,6 +7,8 @@ namespace ClinicManager.Win;
 
 public partial class App : CMApplication 
 { 
+  protected override Window CreateShell() => Container.Resolve<ShellWindow>();
+  
   protected override void OnStartup(StartupEventArgs e)
   {
         SetupCulture();
