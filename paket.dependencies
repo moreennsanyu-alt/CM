@@ -9,7 +9,6 @@ framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows,net48
 
 // System 
 nuget System.Collections.Immutable 11.0.1
-nuget Microsoft.AspNetCore.OpenApi 11.0.1
 
 // Core
 nuget ServiceStack 10.6.0
@@ -25,9 +24,8 @@ nuget ServiceStack.Mvc 10.6.0
 nuget ServiceStack.Jobs 10.6.0
 
 // OpenAPI
-nuget ServiceStack.Api.OpenApi 10.6.0
-nuget ServiceStack.AspNetCore.OpenApi 10.6.0
 nuget Scalar.AspNetCore 3.6.0
+nuget ServiceStack.OpenApi.Microsoft 10.6.0
 
 // OrmLite
 nuget ServiceStack.OrmLite 10.6.0
