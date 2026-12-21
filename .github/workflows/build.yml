@@ -65,6 +65,6 @@ jobs:
           path: |
             artifacts/attachments/testresults/
             ~/AppData/Local/ClinicMgr/Log/
-            ~/AppData/Local/ClinicMgrSvc/Log/
+            ~/AppData/Local/ClinicMgrSvr/Log/
             C:\temp\testsmedia\
           if-no-files-found: ignore
