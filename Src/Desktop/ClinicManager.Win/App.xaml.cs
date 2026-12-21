@@ -13,6 +13,7 @@ using System.Runtime.CompilerServices;
 using System.Windows.Media;
 using Container = DryIoc.Container;
 using System.Runtime;
+using ClinicManager.Win.Configuration;
 
 namespace ClinicManager.Win;
 
@@ -43,6 +44,37 @@ public partial class App : CMApplication
     
         base.OnStartup(e);
   }
+
+      /// <summary>
+    /// Prism's DryIoc container with the Microsoft.Extensions.DependencyInjection adapter,
+    /// so anything registered on an IServiceCollection (HttpClientFactory, logging, options...) is resolvable by Prism too.
+    /// </summary>
+    protected override IContainerExtension CreateContainerExtension()
+    {
+        var services = new ServiceCollection();
+        ConfigureServices(services);
+
+        var container = new Container(CreateContainerRules())
+            .WithDependencyInjectionAdapter(services);
+
+        return new DryIocContainerExtension(container);
+    }
+  private static void ConfigureServices(IServiceCollection services)
+    {
+        services.AddApplicationConfiguration(args, config =>
+{
+    if (string.IsNullOrWhiteSpace(config.LogDirectory))
+        config.LogDirectory = Path.Combine(AppContext.BaseDirectory, "Log");
+
+    config.TimeoutSeconds = Math.Max(config.TimeoutSeconds, 5);
+});
+    }
+
+    protected override void RegisterTypes(IContainerRegistry containerRegistry)
+    {
+        containerRegistry.Register<ShellWindow>();
+    }
+  
   private void Application_Activated(object sender, EventArgs e)
         {
             // App came to the foreground
