@@ -4,3 +4,4 @@ ServiceStack.OrmLite.Sqlite.Data
 ServiceStack.Server
 ServiceStack.AspNetCore.OpenApi
 ServiceStack.Jobs
+Scalar.AspNetCore
