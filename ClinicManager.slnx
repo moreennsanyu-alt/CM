@@ -1,4 +1,11 @@
 <Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+        <BuildType Name="Debug" />
+        <BuildType Name="Release" />
+        <BuildType Name="E2ETests" />
+        <BuildType Name="CI" />
+    </Configurations>
     <Folder Name="/Src/Desktop.Tests/">
         <Project Path="Src/Desktop.Tests/ClinicManager.E2E.Tests/ClinicManager.E2E.Tests.csproj" />
         <Project Path="Src/Desktop.Tests/ClinicManager.Win.Tests/ClinicManager.Win.Tests.csproj" />
@@ -14,4 +21,9 @@
     <Folder Name="/Src/Server.Tests/">
         <Project Path="Src/Server.Tests/ClinicManager.Tests/ClinicManager.Tests.csproj" />
     </Folder>
+    <Folder Name="/Installers/">
+      <Project Path="Src/ClinicManager.Setup/ClinicManager.Setup.csproj">
+        <Build Solution="*|*" Project="false" />
+      </Project>
+  </Folder>
 </Solution>
