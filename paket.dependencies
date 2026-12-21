@@ -56,6 +56,8 @@ nuget FlaUI.Core.Signed 5.0.0
 
 
 nuget ThisAssembly 2.1.6
+nuget WixSharp_wix4 2.15.0
+nuget PolySharp 1.17.1
 
 
 
