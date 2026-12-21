@@ -29,11 +29,5 @@
     <MSBuild Projects="..\Desktop\ClinicManager.Win\ClinicManager.Win.csproj" Targets="Publish" Properties="Configuration=$(Configuration);PublishDir=$(DesktopPublishDir)" />
   </Target>
 
-<ItemGroup>
-  <PackageReference Include="WixSharp_wix4" />
-  <PackageReference Include="PolySharp" Version="1.17.1">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
-  </PackageReference>
-</ItemGroup>
+
 </Project>
