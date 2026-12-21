@@ -205,6 +205,7 @@ NUGET
     protobuf-net.Grpc.AspNetCore (1.3.14) - restriction: || (== net11.0) (== net11.0-windows7.0)
       Grpc.AspNetCore.Server (>= 2.80) - restriction: || (== net11.0) (== net11.0-windows7.0)
       protobuf-net.Grpc (>= 1.3.14) - restriction: || (== net11.0) (== net11.0-windows7.0)
+    Scalar.AspNetCore (3.6)
     Serilog (4.4.2) - restriction: || (== net11.0) (== net11.0-windows7.0)
     ServiceStack (10.6)
       ServiceStack.Client (>= 10.6) - restriction: || (== net11.0) (== net11.0-windows7.0)
