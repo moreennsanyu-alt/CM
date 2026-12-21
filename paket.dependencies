@@ -5,7 +5,7 @@ strategy: min
 lowest_matching: true
 copy_local: true
 specific_version: false
-framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows
+framework: netstandard2.0,netstandard2.1,net11.0,net11.0-windows,net48
 
 // System 
 nuget System.Collections.Immutable 11.0.1
