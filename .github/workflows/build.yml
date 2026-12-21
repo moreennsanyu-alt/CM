@@ -1,0 +1,70 @@
+
+name: Build Complete
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  paket-update:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+           fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+          cache: true
+          cache-dependency-path: |
+            **/*.csproj
+            **/*.fsproj
+            **/*.sln
+            **/packages.lock.json
+            Directory.Packages.props
+            Directory.Build.props
+      
+      - name: Restore tools
+        run: dotnet tool restore
+        
+      - name: Install wix
+        run: dotnet tool install --global wix --version 6.0.2
+
+      - name: Add wix extensions
+        run: wix extension add -g WixToolset.UI.wixext/6.0.2
+            
+      - name: Prepare Interactive Environment
+        shell: powershell
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Set-ItemProperty -Path "HKCU:\Control Panel\Desktop" -Name "ScreenSaveActive" -Value 0
+          
+      - name: Run Fallout
+        run: ./build.ps1
+        env:
+          NuGetApiKey: ${{ secrets.NUGETAPIKEY }}
+          GitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          AppKey: ${{ secrets.LICKEY }}
+
+     
+        
+      - name: Upload test result artifacts
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-result-artifacts
+          path: |
+            artifacts/attachments/testresults/
+          ~/AppData/Local/ClinicMgr/Log/
+          ~/AppData/Local/ClinicMgrSvc/Log/
+          C:\temp\testsmedia\
+        if-no-files-found: ignore
