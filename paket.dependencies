@@ -59,7 +59,11 @@ nuget ThisAssembly 2.1.6
 nuget WixSharp_wix4 2.15.0
 nuget PolySharp 1.17.1
 
-
+nuget Microsoft.Extensions.Configuration.Json 11.0.1
+nuget Microsoft.Extensions.Configuration.EnvironmentVariables 11.0.1
+nuget Microsoft.Extensions.Configuration.CommandLine 11.0.1
+nuget Microsoft.Extensions.Configuration.Binder 11.0.1
+nuget Microsoft.Extensions.DependencyInjection 11.0.1
 
 
 
