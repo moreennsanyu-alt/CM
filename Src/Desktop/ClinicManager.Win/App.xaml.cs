@@ -13,6 +13,22 @@ public partial class App : CMApplication
     
         base.OnStartup(e);
   }
+  private void Application_Activated(object sender, EventArgs e)
+        {
+            // App came to the foreground
+        }
+
+        private void Application_Deactivated(object sender, EventArgs e)
+        {
+            // App moved to the background
+        }
+  protected override void OnExit(ExitEventArgs e)
+    {
+        // Perform your cleanup here (e.g., save user settings, dispose services)
+        
+        base.OnExit(e); // Raises the Application.Exit event for any external listeners
+  }
+  
   internal void SetupCulture()
   {
     var culture = new CultureInfo("en-US");
