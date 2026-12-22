@@ -4,10 +4,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:views="clr-namespace:ClinicManager.Win.Views"
     xmlns:prism="http://prismlibrary.com/"
+    xmlns:core="clr-namespace:ClinicManager.Win.Core"
     prism:ViewModelLocator.AutoWireViewModel="True"
     AutomationProperties.AutomationId="ShellWindow"
     Title="{Binding Title}"
     Width="800"
     Height="450">
-    <ContentControl prism:RegionManager.RegionName="HeaderRegion" />
+    <ContentControl prism:RegionManager.RegionName="{x:Static core:RegionNames.Content}" />
 </Window>
