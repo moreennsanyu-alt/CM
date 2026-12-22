@@ -46,7 +46,8 @@ public abstract class CMApplication : PrismApplication
         
         ViewModelLocationProvider.SetDefaultViewTypeToViewModelTypeResolver(viewType =>
         {
-            var viewName = viewType.FullName;
+            
+            var viewName = viewType.FullName.Replace(".Views.", ".ViewModels.");
             var assemblyName = viewType.Assembly.FullName;
             string viewModelName;
 
