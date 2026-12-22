@@ -9,6 +9,6 @@
     <Folder Include="Types\" />
   </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="ServiceStack" />
+        <PackageReference Include="ServiceStack.Interfaces" />
     </ItemGroup>
 </Project>
