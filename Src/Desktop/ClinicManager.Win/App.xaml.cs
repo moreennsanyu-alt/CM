@@ -46,6 +46,14 @@ public partial class App : CMApplication
         base.OnStartup(e);
   }
 
+  protected override void OnInitialized()
+{
+    base.OnInitialized();
+
+    var regions = Container.Resolve<IRegionManager>();
+    regions.RequestNavigate(RegionNames.Content, nameof(MainView));
+  }
+
       /// <summary>
     /// Prism's DryIoc container with the Microsoft.Extensions.DependencyInjection adapter,
     /// so anything registered on an IServiceCollection (HttpClientFactory, logging, options...) is resolvable by Prism too.
@@ -74,6 +82,8 @@ public partial class App : CMApplication
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
     {
         containerRegistry.Register<ShellWindow>();
+        containerRegistry.RegisterForNavigation<MainView, MainViewModel>();
+  
     }
   
   private void Application_Activated(object sender, EventArgs e)
