@@ -107,8 +107,11 @@ global using SerilogLog = Serilog.Log;
 global using SerilogLogger = Serilog.ILogger;
 
 global using ClinicManager.Win.Core;
-global using ClinicManager.Win.Configuration
-  ;
+global using ClinicManager.Win.Configuration;
+global using ClinicManager.Win.Views;
+global using ClinicManager.Win.ViewModels;
+
+
 
 
 
