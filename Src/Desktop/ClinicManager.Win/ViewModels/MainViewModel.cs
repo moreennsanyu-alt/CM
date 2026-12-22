@@ -2,7 +2,9 @@
 
 namespace ClinicManager.Win.ViewModels;
 
-public sealed class MainViewModel
+public partial class MainViewModel
 {
+    [ObservableProperty]
+    private string _name = "Test name";
     
 }
