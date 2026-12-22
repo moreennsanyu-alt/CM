@@ -11,5 +11,20 @@
     <ProjectReference Include="..\..\Server\ClinicManager.ServiceInterface\ClinicManager.ServiceInterface.csproj" />
     <ProjectReference Include="..\..\Server\ClinicManager.ServiceModel\ClinicManager.ServiceModel.csproj" />
   </ItemGroup>
-  <Import Project="..\..\..\.paket\Paket.Restore.targets" />
+  <ItemGroup>
+  <PackageReference Include="NUnit" />
+  <PackageReference Include="NUnit3TestAdapter" />
+  <PackageReference Include="ServiceStack" />
+  <PackageReference Include="ServiceStack.Kestrel" />
+  <PackageReference Include="NetEvolve.Extensions.NUnit" />
+  <PackageReference Include="Microsoft.Testing.Extensions.HtmlReport" />
+  <PackageReference Include="Microsoft.Reactive.Testing" />
+  <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+  <PackageReference Include="Moq" />
+  <PackageReference Include="NSubstitute.Analyzers.CSharp" PrivateAssets="all" />
+  <PackageReference Include="NSubstitute" />
+  <PackageReference Include="FluentAssertions" />
+  <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
+</ItemGroup>
 </Project>
