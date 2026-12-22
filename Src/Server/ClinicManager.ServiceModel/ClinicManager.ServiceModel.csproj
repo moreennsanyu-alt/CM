@@ -8,5 +8,7 @@
   <ItemGroup>
     <Folder Include="Types\" />
   </ItemGroup>
-  <Import Project="..\..\..\.paket\Paket.Restore.targets" />
+    <ItemGroup>
+        <PackageReference Include="ServiceStack" />
+    </ItemGroup>
 </Project>
