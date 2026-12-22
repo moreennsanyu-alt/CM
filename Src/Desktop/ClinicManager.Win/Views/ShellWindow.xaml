@@ -9,5 +9,5 @@
     Title="{Binding Title}"
     Width="800"
     Height="450">
-    <ContentControl />
+    <ContentControl prism:RegionManager.RegionName="HeaderRegion" />
 </Window>
