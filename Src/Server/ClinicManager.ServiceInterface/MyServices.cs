@@ -1,5 +1,5 @@
-using ServiceStack;
 using ClinicManager.ServiceModel;
+using ServiceStack;
 
 namespace ClinicManager.ServiceInterface;
 

@@ -1,8 +1,8 @@
+using ClinicManager.ServiceInterface;
+using ClinicManager.ServiceModel;
 using NUnit.Framework;
 using ServiceStack;
 using ServiceStack.Testing;
-using ClinicManager.ServiceInterface;
-using ClinicManager.ServiceModel;
 
 namespace ClinicManager.Tests;
 

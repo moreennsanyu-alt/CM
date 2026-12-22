@@ -6,14 +6,14 @@ namespace ClinicManager;
 
 public class ConfigureProfiling : IHostingStartup
 {
-    public void Configure(IWebHostBuilder builder) => builder
-        .ConfigureServices((context, services) => {
-            if (context.HostingEnvironment.IsDevelopment())
+    public void Configure(IWebHostBuilder builder) =>
+        builder.ConfigureServices(
+            (context, services) =>
             {
-                services.AddPlugin(new ProfilingFeature
+                if (context.HostingEnvironment.IsDevelopment())
                 {
-                    IncludeStackTrace = true,
-                });
+                    services.AddPlugin(new ProfilingFeature { IncludeStackTrace = true });
+                }
             }
-        });
+        );
 }

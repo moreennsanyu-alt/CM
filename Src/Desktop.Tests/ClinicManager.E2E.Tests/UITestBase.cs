@@ -1,19 +1,19 @@
+using System.Globalization;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using FlaUI.Core;
 using FlaUI.Core.Capturing;
 using FlaUI.Core.Input;
 using FlaUI.Core.Tools;
-using FlaUI.UIA3;
 using FlaUI.TestUtilities;
-using System.Globalization;
-using System.Reflection;
-using System.Runtime.InteropServices;
+using FlaUI.UIA3;
 
 namespace ClinicManager.E2E.Tests;
 
 public abstract class UITestBase : FlaUITestBase
 {
     public static string ApplicationPath = BuildInfo.ApplicationPath;
-    
+
     static UITestBase()
     {
         NativeMethods.SetProcessDPIAware();
@@ -23,24 +23,24 @@ public abstract class UITestBase : FlaUITestBase
         Retry.DefaultTimeout = TimeSpan.FromSeconds(5);
         Retry.DefaultInterval = TimeSpan.FromMilliseconds(250);
     }
-    
+
     protected override AutomationBase GetAutomation()
     {
         return new UIA3Automation();
     }
 
-    protected override   FlaUI.Core.Application StartApplication()
-    { 
+    protected override FlaUI.Core.Application StartApplication()
+    {
         var startInfo = new System.Diagnostics.ProcessStartInfo
         {
             FileName = ApplicationPath,
             WorkingDirectory = System.IO.Path.GetDirectoryName(ApplicationPath),
-            UseShellExecute = false
+            UseShellExecute = false,
         };
 
         return FlaUI.Core.Application.Launch(startInfo);
     }
-        
+
     private static class NativeMethods
     {
         [DllImport("user32.dll", SetLastError = true)]

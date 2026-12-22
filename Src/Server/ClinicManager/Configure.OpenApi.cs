@@ -7,32 +7,35 @@ namespace ClinicManager;
 
 public class ConfigureOpenApi : IHostingStartup
 {
-    public void Configure(IWebHostBuilder builder) => builder
-        .ConfigureServices((context, services) => {
-            if (context.HostingEnvironment.IsDevelopment())
+    public void Configure(IWebHostBuilder builder) =>
+        builder.ConfigureServices(
+            (context, services) =>
             {
-                services.AddOpenApi();
-                services.AddServiceStackOpenApi();
-                // services.AddBasicAuth<Data.ApplicationUser>();
-                // services.AddApiKeys();
-                // services.AddJwtAuth();
+                if (context.HostingEnvironment.IsDevelopment())
+                {
+                    services.AddOpenApi();
+                    services.AddServiceStackOpenApi();
+                    // services.AddBasicAuth<Data.ApplicationUser>();
+                    // services.AddApiKeys();
+                    // services.AddJwtAuth();
 
-                services.AddTransient<IStartupFilter,StartupFilter>();
+                    services.AddTransient<IStartupFilter, StartupFilter>();
+                }
             }
-        });
+        );
 
     public class StartupFilter : IStartupFilter
     {
-        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
-        {
-            app.UseRouting();
-            app.UseEndpoints(endpoints =>
+        public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) =>
+            app =>
             {
-                endpoints.MapOpenApi();
-                endpoints.MapScalarApiReference();
-            });
-            next(app);
-        };
+                app.UseRouting();
+                app.UseEndpoints(endpoints =>
+                {
+                    endpoints.MapOpenApi();
+                    endpoints.MapScalarApiReference();
+                });
+                next(app);
+            };
     }
 }
-

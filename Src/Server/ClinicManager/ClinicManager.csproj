@@ -20,12 +20,12 @@
     <ProjectReference Include="..\ClinicManager.ServiceModel\ClinicManager.ServiceModel.csproj" />
   </ItemGroup>
   <ItemGroup>
-  <PackageReference Include="ServiceStack" />
-  <PackageReference Include="ServiceStack.Extensions" />
-  <PackageReference Include="ServiceStack.OrmLite.Sqlite.Data" />
-  <PackageReference Include="ServiceStack.Server" />
-  <PackageReference Include="ServiceStack.Jobs" />
-  <PackageReference Include="Scalar.AspNetCore" />
-  <PackageReference Include="ServiceStack.OpenApi.Microsoft" />
-</ItemGroup>
+    <PackageReference Include="ServiceStack" />
+    <PackageReference Include="ServiceStack.Extensions" />
+    <PackageReference Include="ServiceStack.OrmLite.Sqlite.Data" />
+    <PackageReference Include="ServiceStack.Server" />
+    <PackageReference Include="ServiceStack.Jobs" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="ServiceStack.OpenApi.Microsoft" />
+  </ItemGroup>
 </Project>
