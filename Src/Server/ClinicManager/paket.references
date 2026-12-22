@@ -1,7 +1,0 @@
-ServiceStack
-ServiceStack.Extensions
-ServiceStack.OrmLite.Sqlite.Data
-ServiceStack.Server
-ServiceStack.Jobs
-Scalar.AspNetCore
-ServiceStack.OpenApi.Microsoft
