@@ -1,6 +1,8 @@
 namespace ClinicManager.Win.ViewModels;
 
-public sealed class ShellViewModel
+public partial class ShellViewModel : ObservableValidator
 {
+    [ObservableProperty]
+    private string _title = "Test title";
     
 }
