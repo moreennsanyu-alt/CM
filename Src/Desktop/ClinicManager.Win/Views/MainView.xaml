@@ -7,6 +7,6 @@
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             FontSize="24"
-            Text="{Binding WelcomeMessage}" />
+            Text="{Binding Name}" />
     </Grid>
 </UserControl>
