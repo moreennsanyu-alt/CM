@@ -12,5 +12,25 @@
     <Constant Include="BuildInfo.ApplicationPath" Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe" />
   </ItemGroup>
 
-  <Import Project="..\..\..\.paket\Paket.Restore.targets" />
+  <ItemGroup>
+    <PackageReference Include="NetEvolve.Extensions.NUnit" />
+
+    <PackageReference Include="Microsoft.Testing.Extensions.HtmlReport" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+
+    <PackageReference Include="FluentAssertions" />
+
+    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="NUnit" />
+
+    <!-- <PackageReference Include="FlaUI.Window.Extensions" /> -->
+    <PackageReference Include="FlaUI.TestUtilities" />
+    <PackageReference Include="FlaUI.UIA3.Signed" />
+    <PackageReference Include="Interop.UIAutomationClient.Signed" />
+    <PackageReference Include="FlaUI.Core.Signed" />
+
+    <PackageReference Include="ThisAssembly.Constants" PrivateAssets="all" />
+  </ItemGroup>
 </Project>
