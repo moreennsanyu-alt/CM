@@ -9,7 +9,8 @@ public static class ConfigurationServiceCollectionExtensions
     public static IServiceCollection AddApplicationConfiguration(
         this IServiceCollection services,
         string[] args,
-        Action<ApplicationConfiguration>? postConfigure = null)
+        Action<ApplicationConfiguration>? postConfigure = null
+    )
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(args);
@@ -24,7 +25,8 @@ public static class ConfigurationServiceCollectionExtensions
 
         var applicationConfiguration = configuration
             .GetSection(ApplicationConfiguration.SectionName)
-            .Get<ApplicationConfiguration>() ?? new ApplicationConfiguration();
+            .Get<ApplicationConfiguration>()
+            ?? new ApplicationConfiguration();
 
         // Runs after binding, so it overrides every source
         postConfigure?.Invoke(applicationConfiguration);

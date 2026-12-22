@@ -17,7 +17,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 
-app.UseServiceStack(new AppHost(), options => {
+app.UseServiceStack(new AppHost(), options =>
+{
     options.MapEndpoints();
 });
 

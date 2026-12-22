@@ -14,11 +14,14 @@ namespace ClinicManager;
 */
 public class ConfigureMq : IHostingStartup
 {
-    public void Configure(IWebHostBuilder builder) => builder
-        .ConfigureServices(services => {
-            services.AddSingleton<IMessageService>(c => new BackgroundMqService());
-        })
-        .ConfigureAppHost(afterAppHostInit: appHost => {
-            appHost.Resolve<IMessageService>().Start();
-        });
+    public void Configure(IWebHostBuilder builder) =>
+        builder
+            .ConfigureServices(services =>
+            {
+                services.AddSingleton<IMessageService>(c => new BackgroundMqService());
+            })
+            .ConfigureAppHost(afterAppHostInit: appHost =>
+            {
+                appHost.Resolve<IMessageService>().Start();
+            });
 }

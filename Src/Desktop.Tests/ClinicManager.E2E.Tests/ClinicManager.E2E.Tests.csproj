@@ -4,12 +4,15 @@
     <TargetFramework>net11.0-windows</TargetFramework>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <EnableNUnitRunner>true</EnableNUnitRunner>
-    <OutputType>Exe</OutputType> 
-    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport> 
+    <OutputType>Exe</OutputType>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
-  
+
   <ItemGroup>
-    <Constant Include="BuildInfo.ApplicationPath" Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe" />
+    <Constant
+      Include="BuildInfo.ApplicationPath"
+      Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe"
+    />
   </ItemGroup>
 
   <ItemGroup>

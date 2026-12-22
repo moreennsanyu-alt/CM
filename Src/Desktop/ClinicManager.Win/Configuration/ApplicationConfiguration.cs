@@ -1,4 +1,3 @@
-
 namespace ClinicManager.Win.Configuration;
 
 public sealed class ApplicationConfiguration

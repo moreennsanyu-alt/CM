@@ -10,21 +10,21 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Desktop\ClinicManager.Win\ClinicManager.Win.csproj" />
   </ItemGroup>
-  
-  <ItemGroup>
-  <PackageReference Include="NetEvolve.Extensions.NUnit" />
-  <PackageReference Include="Microsoft.Testing.Extensions.HtmlReport" />
-  <PackageReference Include="Microsoft.Reactive.Testing" />
-  <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
-  <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
-  <PackageReference Include="Moq" />
-  <PackageReference Include="NSubstitute.Analyzers.CSharp" PrivateAssets="all" />
-  <PackageReference Include="NSubstitute" />
-  <PackageReference Include="FluentAssertions" />
-  <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
-  <PackageReference Include="NUnit3TestAdapter" />
-  <PackageReference Include="NUnit" />
 
-  <PackageReference Include="ThisAssembly.Constants" PrivateAssets="all" />
- </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NetEvolve.Extensions.NUnit" />
+    <PackageReference Include="Microsoft.Testing.Extensions.HtmlReport" />
+    <PackageReference Include="Microsoft.Reactive.Testing" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="NSubstitute.Analyzers.CSharp" PrivateAssets="all" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="NUnit" />
+
+    <PackageReference Include="ThisAssembly.Constants" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

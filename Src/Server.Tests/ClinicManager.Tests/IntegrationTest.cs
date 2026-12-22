@@ -1,8 +1,8 @@
-using Funq;
-using ServiceStack;
-using NUnit.Framework;
 using ClinicManager.ServiceInterface;
 using ClinicManager.ServiceModel;
+using Funq;
+using NUnit.Framework;
+using ServiceStack;
 
 namespace ClinicManager.Tests;
 
@@ -13,18 +13,15 @@ public class IntegrationTest
 
     class AppHost : AppSelfHostBase
     {
-        public AppHost() : base(nameof(IntegrationTest), typeof(MyServices).Assembly) { }
+        public AppHost()
+            : base(nameof(IntegrationTest), typeof(MyServices).Assembly) { }
 
-        public override void Configure(Container container)
-        {
-        }
+        public override void Configure(Container container) { }
     }
 
     public IntegrationTest()
     {
-        appHost = new AppHost()
-            .Init()
-            .Start(BaseUri);
+        appHost = new AppHost().Init().Start(BaseUri);
     }
 
     [OneTimeTearDown]
