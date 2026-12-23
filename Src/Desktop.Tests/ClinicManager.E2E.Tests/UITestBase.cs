@@ -48,41 +48,48 @@ public abstract class UITestBase : FlaUITestBase
     }
 
     private void StartServer()
+{
+    var startInfo = CreateStartInfo(BuildInfo.ServerProjectPath);
+    startInfo.RedirectStandardOutput = true;
+    startInfo.RedirectStandardError = true;
+    startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+    startInfo.Environment["ASPNETCORE_URLS"] = ServerAddress;
+
+    var errors = new ConcurrentQueue<string>();
+    var ready = new TaskCompletionSource();
+
+    _server = new Process { StartInfo = startInfo };
+
+    _server.OutputDataReceived += (_, e) =>
     {
-        var startInfo = CreateStartInfo(BuildInfo.ServerProjectPath);
-        startInfo.RedirectStandardOutput = true;
-        startInfo.RedirectStandardError = true;
-        startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
-        startInfo.Environment["ASPNETCORE_URLS"] = ServerAddress;
+        if (e.Data is null) return;
 
-        var output = new ConcurrentQueue<string>();
-        var ready = new TaskCompletionSource();
+        TestContext.Progress.WriteLine(e.Data);
+        if (e.Data.Contains($"Now listening on: {ServerAddress}"))
+            ready.TrySetResult();
+    };
 
-        void Capture(object sender, DataReceivedEventArgs e)
-        {
-            if (e.Data is null) return;
+    _server.ErrorDataReceived += (_, e) =>
+    {
+        if (e.Data is null) return;
 
-            output.Enqueue(e.Data);
-            if (e.Data.Contains($"Now listening on: {ServerAddress}"))
-                ready.TrySetResult();
-        }
+        errors.Enqueue(e.Data);
+        TestContext.Error.WriteLine(e.Data);
+    };
 
-        _server = new Process { StartInfo = startInfo };
-        _server.OutputDataReceived += Capture;
-        _server.ErrorDataReceived += Capture;
-        _server.Start();
-        _server.BeginOutputReadLine();
-        _server.BeginErrorReadLine();
+    _server.Start();
+    _server.BeginOutputReadLine();
+    _server.BeginErrorReadLine();
 
-        var winner = Task.WaitAny(new[] { ready.Task, _server.WaitForExitAsync() }, ServerTimeout);
-        if (winner == 0) return;
+    var winner = Task.WaitAny(new[] { ready.Task, _server.WaitForExitAsync() }, ServerTimeout);
+    if (winner == 0) return;
 
-        var reason = winner == 1
-            ? $"exited with code {_server.ExitCode}"
-            : $"was not ready within {ServerTimeout}";
+    var reason = winner == 1
+        ? $"exited with code {_server.ExitCode}"
+        : $"was not ready within {ServerTimeout}";
 
-        throw new InvalidOperationException(
-            $"The server {reason}.{Environment.NewLine}{string.Join(Environment.NewLine, output)}");
+    throw new InvalidOperationException(
+        $"The server {reason}.{Environment.NewLine}{string.Join(Environment.NewLine, errors)}");
     }
 
     private static ProcessStartInfo CreateStartInfo(string exePath) => new(exePath)
