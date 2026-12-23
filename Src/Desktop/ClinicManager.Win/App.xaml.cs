@@ -15,17 +15,45 @@ using Prism.DryIoc;
 using Prism.Ioc;
 using Prism.Regions;
 using Container = DryIoc.Container;
+using Microsoft.Extensions.Logging;
+using Serilog;
 
 namespace ClinicManager.Win;
 
 public partial class App : CMApplication
 {
+    private static readonly ServiceCollection Services = new();
+    
     static App()
     {
         ProfileOptimization.SetProfileRoot(AppContext.BaseDirectory);
         ProfileOptimization.StartProfile("Startup.Profile");
 
         // ApplicationThemeHelper.ApplicationThemeName = Theme.Win11LightName;
+
+        Services.AddApplicationConfiguration(
+        Environment.GetCommandLineArgs().Skip(1).ToArray(),
+        config =>
+        {
+            // Relative paths are resolved against the app folder
+            config.LogDirectory = Path.Combine(
+                AppContext.BaseDirectory,
+                string.IsNullOrWhiteSpace(config.LogDirectory) ? "Log" : config.LogDirectory);
+
+            config.TimeoutSeconds = Math.Max(config.TimeoutSeconds, 5);
+        });
+
+    using var provider = Services.BuildServiceProvider();
+    var settings = provider.GetRequiredService<ApplicationConfiguration>();
+
+    Log.Logger = new LoggerConfiguration()
+        .MinimumLevel.Debug()
+        .WriteTo.Debug()
+        .WriteTo.File(
+            Path.Combine(settings.LogDirectory, "log-.txt"),
+            rollingInterval: RollingInterval.Day,
+            retainedFileCountLimit: 30)
+        .CreateLogger();
 
         PreloadThemes();
     }
@@ -70,8 +98,7 @@ public partial class App : CMApplication
     /// </summary>
     protected override IContainerExtension CreateContainerExtension()
     {
-        var services = new ServiceCollection();
-        ConfigureServices(services);
+        ConfigureServices(Services);
 
         var container = new Container(CreateContainerRules()).WithDependencyInjectionAdapter(
             services
@@ -81,19 +108,15 @@ public partial class App : CMApplication
     }
 
     private static void ConfigureServices(IServiceCollection services)
+{
+    services.AddLogging(builder =>
     {
-        services.AddApplicationConfiguration(
-            Environment.GetCommandLineArgs().Skip(1).ToArray(),
-            config =>
-            {
-                if (string.IsNullOrWhiteSpace(config.LogDirectory))
-                    config.LogDirectory = Path.Combine(AppContext.BaseDirectory, "Log");
+        builder.ClearProviders();
+        builder.SetMinimumLevel(LogLevel.Debug);
+        builder.AddSerilog(Log.Logger);
+    });
 
-                config.TimeoutSeconds = Math.Max(config.TimeoutSeconds, 5);
-            }
-        );
-
-        services.AddSingleton(sp =>
+    services.AddSingleton(sp =>
     {
         var url = sp.GetRequiredService<ApplicationConfiguration>().ApiBaseUrl;
         if (string.IsNullOrWhiteSpace(url))
@@ -142,5 +165,11 @@ public partial class App : CMApplication
             typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(culture.IetfLanguageTag))
         );
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+{
+    Log.CloseAndFlush();
+    base.OnExit(e);
     }
 }
