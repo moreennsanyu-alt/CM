@@ -145,13 +145,6 @@ public partial class App : CMApplication
         // App moved to the background
     }
 
-    protected override void OnExit(ExitEventArgs e)
-    {
-        // Perform your cleanup here (e.g., save user settings, dispose services)
-
-        base.OnExit(e); // Raises the Application.Exit event for any external listeners
-    }
-
     internal void SetupCulture()
     {
         var culture = new CultureInfo("en-US");
