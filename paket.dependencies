@@ -1,3 +1,104 @@
+source https://api.nuget.org/v3/index.json
+source support/nupkg
+
+storage: none
+strategy: min
+lowest_matching: true
+copy_local: true
+specific_version: false
+framework: netstandard2.0,net48
+
+// DevExpress
+nuget DevExpress.DataAccess.UI 24.2.15
+nuget DevExpress.Document.Processor 24.2.15
+nuget DevExpress.Drawing.Skia 24.2.15
+nuget DevExpress.EasyTest 24.2.15
+nuget DevExpress.ExpressApp 24.2.15
+nuget DevExpress.ExpressApp.Chart 24.2.15
+nuget DevExpress.ExpressApp.Chart.Win 24.2.15
+nuget DevExpress.ExpressApp.CodeAnalysis 24.2.15
+nuget DevExpress.ExpressApp.ConditionalAppearance 24.2.15
+nuget DevExpress.ExpressApp.Core.All 24.2.15
+nuget DevExpress.ExpressApp.Dashboards 24.2.15
+nuget DevExpress.ExpressApp.Dashboards.Win 24.2.15
+nuget DevExpress.ExpressApp.EasyTest.WinAdapter 24.2.15
+nuget DevExpress.ExpressApp.FileAttachment.Win 24.2.15
+nuget DevExpress.ExpressApp.Notifications 24.2.15
+nuget DevExpress.ExpressApp.Notifications.Win 24.2.15
+nuget DevExpress.ExpressApp.Objects 24.2.15
+nuget DevExpress.ExpressApp.Office 24.2.15
+nuget DevExpress.ExpressApp.Office.Win 24.2.15
+nuget DevExpress.ExpressApp.PivotChart 24.2.15
+nuget DevExpress.ExpressApp.PivotChart.Win 24.2.15
+nuget DevExpress.ExpressApp.PivotGrid 24.2.15
+nuget DevExpress.ExpressApp.PivotGrid.Win 24.2.15
+nuget DevExpress.ExpressApp.ReportsV2 24.2.15
+nuget DevExpress.ExpressApp.ReportsV2.Win 24.2.15
+nuget DevExpress.ExpressApp.Scheduler 24.2.15
+nuget DevExpress.ExpressApp.Scheduler.Win 24.2.15
+nuget DevExpress.ExpressApp.Security.Xpo 24.2.15
+nuget DevExpress.ExpressApp.TreeListEditors 24.2.15
+nuget DevExpress.ExpressApp.TreeListEditors.Win 24.2.15
+nuget DevExpress.ExpressApp.Validation 24.2.15
+nuget DevExpress.ExpressApp.Validation.Win 24.2.15
+nuget DevExpress.ExpressApp.ViewVariantsModule 24.2.15
+nuget DevExpress.ExpressApp.Win 24.2.15
+nuget DevExpress.ExpressApp.Win.All 24.2.15
+nuget DevExpress.Persistent.Base 24.2.15
+nuget DevExpress.Persistent.BaseImpl.Xpo 24.2.15
+nuget DevExpress.RichEdit.Export 24.2.15
+nuget DevExpress.Utils 24.2.15
+nuget DevExpress.Win.Gauges 24.2.15
+nuget DevExpress.Win.Map 24.2.15
+nuget DevExpress.Win.PdfViewer 24.2.15
+nuget DevExpress.Win.Reporting 24.2.15
+nuget DevExpress.Win.SpellChecker 24.2.15
+
+// System.*
+nuget System.CodeDom 9.0.23
+nuget System.Collections.Concurrent 4.3.0
+nuget System.Collections.Immutable 9.0.23
+nuget System.Configuration.ConfigurationManager 9.0.23
+nuget System.Data.OleDb 9.0.23
+nuget System.Diagnostics.DiagnosticSource == 9.0.23
+nuget System.Drawing.Common == 9.0.23
+nuget System.Formats.Asn1 9.0.23
+nuget System.IO.Compression 4.3.0
+nuget System.Management 9.0.23
+nuget System.Memory 4.6.3
+nuget System.Reflection.Emit 4.7.0
+nuget System.Reflection.Emit.Lightweight == 4.7.0
+nuget System.Reflection.Metadata 9.0.23
+nuget System.Resources.Extensions 9.0.23
+nuget System.Runtime 4.3.1
+nuget System.Runtime.CompilerServices.Unsafe 6.1.2
+nuget System.Security.Cryptography.ProtectedData 9.0.23
+nuget System.Security.Cryptography.Xml 9.0.23
+nuget System.Security.Permissions 9.0.23
+nuget System.ServiceModel.Duplex 6.0.0
+nuget System.ServiceModel.Http 8.1.2
+nuget System.ServiceModel.NetTcp 8.1.2
+nuget System.ServiceModel.Security 6.0.0
+nuget System.Text.Encoding.CodePages 9.0.0
+nuget System.Text.Encodings.Web 10.0.16
+nuget System.Text.Json 10.0.16
+nuget System.Threading.Tasks.Dataflow 9.0.23
+nuget System.Threading.Tasks.Extensions 4.6.3
+nuget System.ValueTuple 4.6.2
+nuget System.Security.AccessControl 6.0.1
+
+// Microsoft / framework
+nuget Microsoft.CSharp 4.7.0
+nuget Microsoft.VisualBasic 10.3.0
+nuget Microsoft.Win32.Registry 5.0.0
+nuget WindowsBase 4.6.1055.0
+
+// Third party
+nuget Enums.NET 5.0.0
+nuget Fasterflect.Xpand 2.0.7
+nuget PolySharp 1.17.1
+
+nuget Shouldly 4.3.0
 
 nuget Nerdbank.GitVersioning 3.10.94
 
