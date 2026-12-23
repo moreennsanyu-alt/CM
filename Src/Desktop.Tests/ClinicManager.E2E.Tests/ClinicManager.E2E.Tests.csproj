@@ -13,6 +13,10 @@
       Include="BuildInfo.ApplicationPath"
       Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe"
     />
+    <Constant
+      Include="BuildInfo.ServerProjectPath"
+      Value="$(MSBuildThisFileDirectory)..\..\Server\ClinicManager\ClinicManager.csproj"
+    />
   </ItemGroup>
 
   <ItemGroup>
