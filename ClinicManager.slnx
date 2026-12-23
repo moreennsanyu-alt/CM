@@ -6,13 +6,17 @@
     <BuildType Name="E2ETests" />
     <BuildType Name="CI" />
   </Configurations>
-  <Folder Name="/Src/Desktop.Tests/">
-    <Project Path="Src/Desktop.Tests/ClinicManager.E2E.Tests/ClinicManager.E2E.Tests.csproj" />
-    <Project Path="Src/Desktop.Tests/ClinicManager.Win.Tests/ClinicManager.Win.Tests.csproj" />
+  <Folder Name="/Tests/">
+    <Project Path="Tests/ClinicManager.E2E.Tests/ClinicManager.E2E.Tests.csproj" />
+    <Project Path="Tests/ClinicManager.Win.Tests/ClinicManager.Win.Tests.csproj" />
+    <Project Path="Tests/ClinicManager.Tests/ClinicManager.Tests.csproj" />
+    <Project Path="Tests/ClinicManager.Testing/ClinicManager.Testing.csproj" />
   </Folder>
-  <Folder Name="/Src/Desktop/">
-    <Project Path="Src/Desktop/ClinicManager.Win/ClinicManager.Win.csproj" />
-  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="Src/ClinicManager/ClinicManager.csproj" />
+    <Project Path="Src/ClinicManager.Win/ClinicManager.Win.csproj" />
+    <Project Path="Src/ClinicManager.Server/ClinicManager.Server.csproj" />
+ </Folder>
   <Folder Name="/Src/Server/">
     <Project Path="Src/Server/ClinicManager/ClinicManager.csproj" />
     <Project Path="Src/Server/ClinicManager.ServiceModel/ClinicManager.ServiceModel.csproj" />
