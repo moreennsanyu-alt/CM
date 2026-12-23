@@ -8,10 +8,15 @@ global using Ardalis.GuardClauses;
 global using AsyncAwaitBestPractices;
 global using AsyncAwaitBestPractices.MVVM;
 global using AsyncKeyedLock;
+
+
 global using ClinicManager.Win.Configuration;
 global using ClinicManager.Win.Core;
 global using ClinicManager.Win.ViewModels;
 global using ClinicManager.Win.Views;
+global using ClinicManager.Win.Resources;
+global using ClinicManager.Win.Services;
+
 // CommunityToolkit.Mvvm
 global using CommunityToolkit.Mvvm.ComponentModel;
 global using CommunityToolkit.Mvvm.Input;
@@ -52,6 +57,8 @@ global using Prism.Ioc;
 global using Prism.Modularity;
 global using Prism.Mvvm;
 global using Prism.Regions;
+global using Prism.Services.Dialogs;
+
 global using Application = System.Windows.Application;
 global using Brushes = System.Windows.Media.Brushes;
 global using Button = System.Windows.Controls.Button;
