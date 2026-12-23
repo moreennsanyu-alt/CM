@@ -73,5 +73,8 @@
     <PackageReference Include="Humanizer.Core" />
     <PackageReference Include="Utf8StringInterpolation" />
     <PackageReference Include="ThisAssembly.Constants" />
+  <PackageReference Include="Serilog.Sinks.Debug" />
+  <PackageReference Include="Serilog.Sinks.File" />
+  <PackageReference Include="Serilog.Extensions.Logging" />
   </ItemGroup>
 </Project>
