@@ -17,6 +17,9 @@ global using ClinicManager.Win.Views;
 global using ClinicManager.Win.Resources;
 global using ClinicManager.Win.Services;
 
+global using ServiceStack;
+
+
 // CommunityToolkit.Mvvm
 global using CommunityToolkit.Mvvm.ComponentModel;
 global using CommunityToolkit.Mvvm.Input;
