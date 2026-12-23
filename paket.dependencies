@@ -57,7 +57,7 @@ nuget DevExpress.Win.SpellChecker 24.2.15
 // System.*
 nuget System.CodeDom 9.0.23
 nuget System.Collections.Concurrent 4.3.0
-nuget System.Collections.Immutable 9.0.23
+nuget System.Collections.Immutable 10.0.16
 nuget System.Configuration.ConfigurationManager 9.0.23
 nuget System.Data.OleDb 9.0.23
 nuget System.Diagnostics.DiagnosticSource == 9.0.23
