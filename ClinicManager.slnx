@@ -17,14 +17,6 @@
     <Project Path="Src/ClinicManager.Win/ClinicManager.Win.csproj" />
     <Project Path="Src/ClinicManager.Server/ClinicManager.Server.csproj" />
  </Folder>
-  <Folder Name="/Src/Server/">
-    <Project Path="Src/Server/ClinicManager/ClinicManager.csproj" />
-    <Project Path="Src/Server/ClinicManager.ServiceModel/ClinicManager.ServiceModel.csproj" />
-    <Project Path="Src/Server/ClinicManager.ServiceInterface/ClinicManager.ServiceInterface.csproj" />
-  </Folder>
-  <Folder Name="/Src/Server.Tests/">
-    <Project Path="Src/Server.Tests/ClinicManager.Tests/ClinicManager.Tests.csproj" />
-  </Folder>
   <Folder Name="/Installers/">
     <Project Path="Src/ClinicManager.Setup/ClinicManager.Setup.csproj">
       <Build Solution="*|*" Project="false" />
