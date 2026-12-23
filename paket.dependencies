@@ -137,12 +137,8 @@ nuget Verify.XunitV3 33.4.0
 nuget Xunit.Combinatorial 2.2.3-alpha
 nuget Xunit.DependencyInjection 12.0.1
 nuget Xunit.OpenCategories.V3 2.4.1.138-beta
-nuget xunit.v3 4.0.3
-nuget xunit.v3.extensibility.core 4.0.3
-
-// Mail
-nuget MailKit 5.0.0
-nuget MimeKit 5.0.0
+nuget xunit.v3 4.0.4
+nuget xunit.v3.extensibility.core 4.0.4
 
 // API docs / PDF / SQLite / installer
 nuget QuestPDF 2026.9.2
