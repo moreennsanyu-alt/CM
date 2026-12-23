@@ -92,6 +92,15 @@ public partial class App : CMApplication
                 config.TimeoutSeconds = Math.Max(config.TimeoutSeconds, 5);
             }
         );
+
+        services.AddSingleton(sp =>
+    {
+        var url = sp.GetRequiredService<ApplicationConfiguration>().ApiBaseUrl;
+        if (string.IsNullOrWhiteSpace(url))
+            throw new InvalidOperationException("ApiBaseUrl is not configured.");
+
+        return new JsonApiClient(url);
+    });
     }
 
     protected override void RegisterTypes(IContainerRegistry containerRegistry)
