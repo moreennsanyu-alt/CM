@@ -101,7 +101,7 @@ public partial class App : CMApplication
         ConfigureServices(Services);
 
         var container = new Container(CreateContainerRules()).WithDependencyInjectionAdapter(
-            services
+            Services
         );
 
         return new DryIocContainerExtension(container);
