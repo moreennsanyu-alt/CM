@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <EnableNUnitRunner>true</EnableNUnitRunner>
+    <OutputType>Exe</OutputType>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Constant
+      Include="BuildInfo.ApplicationPath"
+      Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe"
+    />
+    <Constant
+      Include="BuildInfo.ServerProjectPath"
+      Value="$(ArtifactsPath)\bin\ClinicManager\debug\ClinicMgrSvr.exe"
+    />
+  </ItemGroup>
+
+  
+</Project>
