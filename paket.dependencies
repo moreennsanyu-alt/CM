@@ -83,7 +83,7 @@ nuget System.ServiceModel.NetTcp 8.1.2
 nuget System.ServiceModel.Security 6.0.0
 nuget System.Text.Encoding.CodePages 9.0.0
 nuget System.Text.Encodings.Web 10.0.16
-nuget System.Text.Json 9.0.23
+nuget System.Text.Json 10.0.16
 nuget System.Text.RegularExpressions 4.3.1
 nuget System.Threading.Tasks.Dataflow 9.0.23
 nuget System.Threading.Tasks.Extensions 4.6.3
