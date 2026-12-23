@@ -107,9 +107,8 @@ public partial class App : CMApplication
     {
         containerRegistry.Register<ShellWindow>();
         containerRegistry.RegisterForNavigation<MainView, MainViewModel>();
-        registry.RegisterInstance(new JsonApiClient("https://your-api.example.com"));
-        registry.RegisterSingleton<IAuthService, AuthService>();
-        registry.RegisterDialog<LoginView, LoginViewModel>();
+        containerRegistry.RegisterSingleton<IAuthService, AuthService>();
+        containerRegistry.RegisterDialog<LoginView, LoginViewModel>();
         
     }
 
