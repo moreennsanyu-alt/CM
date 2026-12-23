@@ -1,7 +1,7 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Text;
 using FlaUI.Core;
 using FlaUI.Core.Input;
 using FlaUI.Core.Tools;
@@ -12,16 +12,15 @@ namespace ClinicManager.E2E.Tests;
 
 public abstract class UITestBase : FlaUITestBase
 {
-    public static string ApplicationPath = BuildInfo.ApplicationPath;
-    private const int ServerStartupTimeoutSeconds = 60;
     private const string ServerAddress = "https://localhost:5001";
-    private Process? _serverProcess;
-    private readonly StringBuilder _serverOutput = new();
-    private readonly object _serverOutputLock = new();
+    private static readonly TimeSpan ServerTimeout = TimeSpan.FromSeconds(60);
+
+    public static string ApplicationPath = BuildInfo.ApplicationPath;
+    private Process? _server;
 
     static UITestBase()
     {
-        NativeMethods.SetProcessDPIAware();
+        SetProcessDPIAware();
         CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-US");
 
         Mouse.MovePixelsPerMillisecond = 2;
@@ -29,137 +28,69 @@ public abstract class UITestBase : FlaUITestBase
         Retry.DefaultInterval = TimeSpan.FromMilliseconds(250);
     }
 
-    protected override AutomationBase GetAutomation()
-    {
-        return new UIA3Automation();
-    }
+    protected override AutomationBase GetAutomation() => new UIA3Automation();
 
     protected override FlaUI.Core.Application StartApplication()
     {
         StartServer();
-
-        var startInfo = new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = ApplicationPath,
-            WorkingDirectory = System.IO.Path.GetDirectoryName(ApplicationPath),
-            UseShellExecute = false,
-        };
-
-        return FlaUI.Core.Application.Launch(startInfo);
+        return FlaUI.Core.Application.Launch(CreateStartInfo(ApplicationPath));
     }
 
     [TearDown]
     protected void StopServer()
     {
-        if (_serverProcess is not { } server)
-        {
-            return;
-        }
+        if (_server is null) return;
 
-        try
-        {
-            if (!server.HasExited)
-            {
-                try
-                {
-                    server.Kill(entireProcessTree: true);
-                }
-                catch (InvalidOperationException) when (server.HasExited)
-                {
-                }
-
-                server.WaitForExit();
-            }
-        }
-        finally
-        {
-            server.Dispose();
-            _serverProcess = null;
-        }
+        _server.Kill(entireProcessTree: true);
+        _server.WaitForExit();
+        _server.Dispose();
+        _server = null;
     }
 
     private void StartServer()
     {
-        lock (_serverOutputLock)
-        {
-            _serverOutput.Clear();
-        }
-
-        var projectPath = BuildInfo.ServerProjectPath;
-        var startInfo = new ProcessStartInfo
-        {
-            FileName = "dotnet",
-            WorkingDirectory = Path.GetDirectoryName(projectPath)!,
-            UseShellExecute = false,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
-        startInfo.ArgumentList.Add("run");
-        startInfo.ArgumentList.Add("--project");
-        startInfo.ArgumentList.Add(projectPath);
-        startInfo.ArgumentList.Add("--no-launch-profile");
+        var startInfo = CreateStartInfo(BuildInfo.ServerProjectPath);
+        startInfo.RedirectStandardOutput = true;
+        startInfo.RedirectStandardError = true;
         startInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         startInfo.Environment["ASPNETCORE_URLS"] = ServerAddress;
 
-        _serverProcess = Process.Start(startInfo)
-            ?? throw new InvalidOperationException($"Failed to start the server project at '{projectPath}'.");
-        _serverProcess.OutputDataReceived += CaptureServerOutput;
-        _serverProcess.ErrorDataReceived += CaptureServerOutput;
-        _serverProcess.BeginOutputReadLine();
-        _serverProcess.BeginErrorReadLine();
+        var output = new ConcurrentQueue<string>();
+        var ready = new TaskCompletionSource();
 
-        var timeout = TimeSpan.FromSeconds(ServerStartupTimeoutSeconds);
-        var stopwatch = Stopwatch.StartNew();
-        while (stopwatch.Elapsed < timeout)
+        void Capture(object sender, DataReceivedEventArgs e)
         {
-            if (_serverProcess.HasExited)
-            {
-                throw new InvalidOperationException(
-                    $"The server exited with code {_serverProcess.ExitCode} before becoming ready."
-                    + Environment.NewLine
-                    + GetServerOutput()
-                );
-            }
+            if (e.Data is null) return;
 
-            if (GetServerOutput().Contains($"Now listening on: {ServerAddress}", StringComparison.Ordinal))
-            {
-                return;
-            }
-
-            Thread.Sleep(TimeSpan.FromMilliseconds(100));
+            output.Enqueue(e.Data);
+            if (e.Data.Contains($"Now listening on: {ServerAddress}"))
+                ready.TrySetResult();
         }
 
-        throw new TimeoutException(
-            $"The server did not start listening within {timeout}."
-            + Environment.NewLine
-            + GetServerOutput()
-        );
+        _server = new Process { StartInfo = startInfo };
+        _server.OutputDataReceived += Capture;
+        _server.ErrorDataReceived += Capture;
+        _server.Start();
+        _server.BeginOutputReadLine();
+        _server.BeginErrorReadLine();
+
+        var winner = Task.WaitAny(new[] { ready.Task, _server.WaitForExitAsync() }, ServerTimeout);
+        if (winner == 0) return;
+
+        var reason = winner == 1
+            ? $"exited with code {_server.ExitCode}"
+            : $"was not ready within {ServerTimeout}";
+
+        throw new InvalidOperationException(
+            $"The server {reason}.{Environment.NewLine}{string.Join(Environment.NewLine, output)}");
     }
 
-    private void CaptureServerOutput(object sender, DataReceivedEventArgs eventArgs)
+    private static ProcessStartInfo CreateStartInfo(string exePath) => new(exePath)
     {
-        if (eventArgs.Data is null)
-        {
-            return;
-        }
+        WorkingDirectory = Path.GetDirectoryName(exePath)!,
+        UseShellExecute = false
+    };
 
-        lock (_serverOutputLock)
-        {
-            _serverOutput.AppendLine(eventArgs.Data);
-        }
-    }
-
-    private string GetServerOutput()
-    {
-        lock (_serverOutputLock)
-        {
-            return _serverOutput.ToString();
-        }
-    }
-
-    private static class NativeMethods
-    {
-        [DllImport("user32.dll", SetLastError = true)]
-        public static extern bool SetProcessDPIAware();
-    }
+    [DllImport("user32.dll")]
+    private static extern bool SetProcessDPIAware();
 }
