@@ -48,6 +48,16 @@ public partial class App : CMApplication
 
     protected override void OnInitialized()
     {
+        var result = ButtonResult.None;
+    Container.Resolve<IDialogService>()
+             .ShowDialog(nameof(LoginView), null, r => result = r.Result);
+
+    if (result != ButtonResult.OK)
+    {
+        Shutdown();
+        return;
+    }
+        
         base.OnInitialized();
 
         var regions = Container.Resolve<IRegionManager>();
@@ -88,6 +98,10 @@ public partial class App : CMApplication
     {
         containerRegistry.Register<ShellWindow>();
         containerRegistry.RegisterForNavigation<MainView, MainViewModel>();
+        registry.RegisterInstance(new JsonApiClient("https://your-api.example.com"));
+        registry.RegisterSingleton<IAuthService, AuthService>();
+        registry.RegisterDialog<LoginView, LoginViewModel>();
+        
     }
 
     private void Application_Activated(object sender, EventArgs e)
