@@ -110,6 +110,7 @@ nuget NsDepCop 3.3.0
 nuget Polly 8.6.4
 nuget PolySharp 1.17.1
 nuget Utf8StringInterpolation 1.3.2
+nuget Ardalis.GuardClauses 6.0.0
 
 // Testing
 nuget Argon 0.38.2
