@@ -1,12 +1,16 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
+    <EnableNUnitRunner>true</EnableNUnitRunner>
+    <OutputType>Exe</OutputType>
+    <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Src\ClinicManager.Win\ClinicManager.Win.csproj" />
+    <ProjectReference Include="..\ClinicManager.Testing\ClinicManager.Testing.csproj" />
   </ItemGroup>
-
   
 </Project>
+
