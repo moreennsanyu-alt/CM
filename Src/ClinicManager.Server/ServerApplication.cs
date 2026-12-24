@@ -13,7 +13,7 @@ namespace ClinicManager.Server {
     public class ConsoleApplicationServerServerApplication : ServerApplication {
         public ConsoleApplicationServerServerApplication() {
             // Change the ServerApplication.ApplicationName property value. It should be the same as your client application name. 
-            this.ApplicationName = "PermissionPolicyExample";
+            this.ApplicationName = ClinicManagerModule.AppName;
 
             // Add your client application's modules to the ServerApplication.Modules collection here. 
           
