@@ -23,7 +23,7 @@ namespace ClinicManager.Server
 {
     // Keeps the Visual Studio component designer from opening this file
     [System.ComponentModel.DesignerCategory("Code")]
-    internal sealed class ClinicService : ServiceBase
+    internal sealed class ClinicService : System.ServiceProcess.ServiceBase
     {
         public const string Name = "ClinicManagerServer";
         private const string Endpoint = "net.tcp://127.0.0.1:1451/DataServer";
