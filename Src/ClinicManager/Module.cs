@@ -7,7 +7,11 @@ using DevExpress.ExpressApp.Security.Strategy;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 
 namespace ClinicManager {
-    public sealed partial class ClinicManagerModule : ModuleBase {
+    public sealed partial class ClinicManagerModule : ModuleBase 
+    {
+
+        public const string AppName = "ClinicManager";
+        
         public ClinicManagerModule() {
             InitializeComponent();
         }
