@@ -6,10 +6,9 @@
     <OutputType>Exe</OutputType>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\..\Src\ClinicManager\ClinicManager.csproj" />
     <ProjectReference Include="..\ClinicManager.Testing\ClinicManager.Testing.csproj" />
   </ItemGroup>
-  
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>
