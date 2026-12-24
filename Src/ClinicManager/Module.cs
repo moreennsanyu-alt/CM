@@ -8,7 +8,7 @@ using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 
 namespace ClinicManager {
     public sealed partial class ClinicManagerModule : ModuleBase {
-        public ClinicManagerModule {
+        public ClinicManagerModule() {
             InitializeComponent();
         }
         protected override IEnumerable<Type> GetDeclaredExportedTypes() {
