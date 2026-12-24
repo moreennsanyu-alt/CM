@@ -6,8 +6,7 @@ using DevExpress.ExpressApp.MiddleTier;
 using DevExpress.ExpressApp.Xpo;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Win.SystemModule;
-using DevExpress.ExpressApp.Web.SystemModule;
-using PermissionPolicyExample.Module;
+using ClinicManager;
 using DevExpress.ExpressApp.Security;
 
 namespace ClinicManager.Server {
