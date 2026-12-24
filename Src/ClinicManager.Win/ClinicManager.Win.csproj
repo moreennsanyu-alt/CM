@@ -18,6 +18,10 @@
   <ItemGroup>
     <ProjectReference Include="..\ClinicManager\ClinicManager.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.ServiceModel" />
+  </ItemGroup>
   
   <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>
