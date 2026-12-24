@@ -1,8 +1,7 @@
-NetEvolve.Extensions.NUnit
 Microsoft.Testing.Extensions.HtmlReport
 Microsoft.Testing.Extensions.CodeCoverage
-FluentAssertions
-NUnit.Analyzers
-NUnit3TestAdapter
-NUnit
 ThisAssembly.Constants
+Shouldly
+Xunit.Combinatorial
+Xunit.OpenCategories.V3
+xunit.v3
