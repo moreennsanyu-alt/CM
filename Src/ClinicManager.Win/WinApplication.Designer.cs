@@ -25,7 +25,7 @@ namespace ClinicManager.Win {
         private void InitializeComponent() {
             this.module1 = new DevExpress.ExpressApp.SystemModule.SystemModule();
             this.module2 = new DevExpress.ExpressApp.Win.SystemModule.SystemWindowsFormsModule();
-            this.module3 = new PermissionPolicyExample.Module.PermissionPolicyExampleModule();
+            this.module3 = new ClinicManagerModule();
             this.securityStrategyComplex1 = new DevExpress.ExpressApp.Security.SecurityStrategyComplex();
             this.securityModule1 = new DevExpress.ExpressApp.Security.SecurityModule();
             this.authenticationStandard1 = new DevExpress.ExpressApp.Security.AuthenticationStandard();
@@ -43,7 +43,7 @@ namespace ClinicManager.Win {
             // 
             // PermissionPolicyExampleWindowsFormsApplication
             // 
-            this.ApplicationName = "PermissionPolicyExample";
+            this.ApplicationName = ClinicManagerModule.AppName;
             this.Modules.Add(this.module1);
             this.Modules.Add(this.module2);
             this.Modules.Add(this.module3);
