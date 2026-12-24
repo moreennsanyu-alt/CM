@@ -107,13 +107,10 @@ namespace ClinicManager.Server
             {
                 application.ApplicationName = "PermissionPolicyExample";
                 application.CheckCompatibilityType = CheckCompatibilityType.DatabaseSchema;
-#if DEBUG
-                if (System.Diagnostics.Debugger.IsAttached)
+
                     application.DatabaseUpdateMode = DatabaseUpdateMode.UpdateDatabaseAlways;
-#endif
                 application.Modules.BeginInit();
                 application.Modules.Add(new SystemWindowsFormsModule());
-                application.Modules.Add(new SystemAspNetModule());
                 application.Modules.Add(new ClinicManagerModule());
                 application.Modules.Add(new SecurityModule());
                 application.Modules.EndInit();
