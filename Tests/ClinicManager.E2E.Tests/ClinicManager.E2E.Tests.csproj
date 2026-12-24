@@ -6,17 +6,9 @@
     <OutputType>Exe</OutputType>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
-
   <ItemGroup>
-    <Constant
-      Include="BuildInfo.ApplicationPath"
-      Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe"
-    />
-    <Constant
-      Include="BuildInfo.ServerProjectPath"
-      Value="$(ArtifactsPath)\bin\ClinicManager\debug\ClinicMgrSvr.exe"
-    />
+    <Constant Include="BuildInfo.ApplicationPath" Value="$(ArtifactsPath)\bin\ClinicManager.Win\debug\ClinicMgr.exe" />
+    <Constant Include="BuildInfo.ServerProjectPath" Value="$(ArtifactsPath)\bin\ClinicManager\debug\ClinicMgrSvr.exe" />
   </ItemGroup>
-
-  
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>
