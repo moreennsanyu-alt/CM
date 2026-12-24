@@ -7,11 +7,7 @@ NSubstitute.Analyzers.CSharp
 NSubstitute
 ThisAssembly.Constants
 Shouldly
-Verify
-Verify.XunitV3
 Xunit.Combinatorial
 Xunit.OpenCategories.V3
 xunit.v3
-QuestPDF
 ThisAssembly.Constants
-Verify.QuestPDF
