@@ -1,5 +1,23 @@
 using System;
 using System.ServiceProcess;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using DevExpress.ExpressApp.Security.ClientServer;
+using System.Configuration;
+using DevExpress.Persistent.Base;
+using DevExpress.ExpressApp.Security;
+using DevExpress.ExpressApp.Security.Strategy;
+using DevExpress.ExpressApp;
+using System.Collections;
+using DevExpress.ExpressApp.Xpo;
+using System.ServiceModel;
+using DevExpress.ExpressApp.Security.ClientServer.Wcf;
+using DevExpress.Persistent.BaseImpl.PermissionPolicy;
+using DevExpress.ExpressApp.Win.SystemModule;
+using ClinicManager;
+using DevExpress.ExpressApp.MiddleTier;
 
 namespace ClinicManager.Server
 {
@@ -8,7 +26,16 @@ namespace ClinicManager.Server
     internal sealed class ClinicService : ServiceBase
     {
         public const string Name = "ClinicManagerServer";
+        private const string Endpoint = "net.tcp://127.0.0.1:1451/DataServer";
+        private WcfXafServiceHost _host;
 
+      
+        static ClinicService()
+        {
+            DevExpress.Persistent.Base.PasswordCryptographer.EnableRfc2898 = true;
+            DevExpress.Persistent.Base.PasswordCryptographer.SupportLegacySha512 = false;
+        }
+        
         public ClinicService()
         {
             ServiceName = Name;
@@ -16,22 +43,115 @@ namespace ClinicManager.Server
             CanShutdown = true;
         }
 
+        private static void serverApplication_CreateCustomObjectSpaceProvider(object sender, CreateCustomObjectSpaceProviderEventArgs e)
+        {
+            e.ObjectSpaceProvider = new XPObjectSpaceProvider(e.ConnectionString, e.Connection);
+        }
         public void StartService(string[] args) => OnStart(args);
 
         public void StopService() => OnStop();
 
         protected override void OnStart(string[] args)
         {
-            // Start your server here. Return quickly; do long work on a background task.
-            if (Environment.UserInteractive) Console.WriteLine("Service started.");
+            try
+            {
+                // Database updates can exceed the default 30-second start limit
+                if (!Environment.UserInteractive) RequestAdditionalTime(120000);
+
+                SecurityAdapterHelper.Enable();
+                ValueManager.ValueManagerType =
+                    typeof(MultiThreadValueManager<>).GetGenericTypeDefinition();
+
+                // In-memory data is lost whenever the service restarts
+                var connectionString = InMemoryDataStoreProvider.ConnectionString;
+
+                UpdateDatabase(connectionString);
+                OpenHost(connectionString);
+
+                Tracing.Tracer.LogText($"Server started at {Endpoint}");
+            }
+            catch (Exception ex)
+            {
+                Tracing.Tracer.LogError(ex);
+                _host?.Abort();
+                throw; // reports the failed start to Windows
+            }
         }
 
         protected override void OnStop()
         {
-            // Stop your server and release resources here.
-            if (Environment.UserInteractive) Console.WriteLine("Service stopped.");
+            if (_host == null) return;
+
+            try
+            {
+                Tracing.Tracer.LogText("Stopping server...");
+                _host.Close();
+                Tracing.Tracer.LogText("Server stopped.");
+            }
+            catch (Exception ex)
+            {
+                Tracing.Tracer.LogError(ex);
+                _host.Abort();
+            }
+            finally
+            {
+                _host = null;
+            }
         }
 
         protected override void OnShutdown() => OnStop();
+
+        private static void UpdateDatabase(string connectionString)
+        {
+            using (var application = new ServerApplication())
+            {
+                application.ApplicationName = "PermissionPolicyExample";
+                application.CheckCompatibilityType = CheckCompatibilityType.DatabaseSchema;
+#if DEBUG
+                if (System.Diagnostics.Debugger.IsAttached)
+                    application.DatabaseUpdateMode = DatabaseUpdateMode.UpdateDatabaseAlways;
+#endif
+                application.Modules.BeginInit();
+                application.Modules.Add(new SystemWindowsFormsModule());
+                application.Modules.Add(new SystemAspNetModule());
+                application.Modules.Add(new ClinicManagerModule());
+                application.Modules.Add(new SecurityModule());
+                application.Modules.EndInit();
+
+                application.DatabaseVersionMismatch += (_, e) =>
+                {
+                    e.Updater.Update();
+                    e.Handled = true;
+                };
+                application.CreateCustomObjectSpaceProvider += (_, e) =>
+                    e.ObjectSpaceProvider =
+                        new XPObjectSpaceProvider(e.ConnectionString, e.Connection);
+
+                application.ConnectionString = connectionString;
+
+                Tracing.Tracer.LogText("Setup...");
+                application.Setup();
+                Tracing.Tracer.LogText("CheckCompatibility...");
+                application.CheckCompatibility();
+            }
+        }
+
+        private void OpenHost(string connectionString)
+        {
+            Func<IDataServerSecurity> security = () => new SecurityStrategyComplex(
+                typeof(PermissionPolicyUser),
+                typeof(PermissionPolicyRole),
+                new AuthenticationStandard())
+            {
+                SupportNavigationPermissionsForTypes = false
+            };
+
+            _host = new WcfXafServiceHost(connectionString, security);
+            _host.AddServiceEndpoint(
+                typeof(IWcfXafDataServer),
+                WcfDataServerHelper.CreateNetTcpBinding(),
+                Endpoint);
+            _host.Open();
+        }
     }
 }
