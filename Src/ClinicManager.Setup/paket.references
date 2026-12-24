@@ -1,0 +1,13 @@
+System.Configuration.ConfigurationManager
+System.Resources.Extensions
+System.Threading.Tasks.Extensions
+System.ValueTuple
+Microsoft.CSharp
+Nerdbank.GitVersioning
+PolySharp
+
+ThisAssembly.Constants
+ThisAssembly.Git
+ThisAssembly.Strings
+
+WixSharp_wix4
