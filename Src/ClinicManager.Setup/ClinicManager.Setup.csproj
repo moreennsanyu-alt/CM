@@ -24,14 +24,11 @@
     <Exec Command="cd .&#xD;&#xA;set ide=true&#xD;&#xA;&quot;$(TargetPath)&quot;" />
   </Target>
   <Target Name="PublishBeforeBuild" BeforeTargets="CoreCompile">
-    <MSBuild
-      Projects="..\Desktop\ClinicManager.Win\ClinicManager.Win.csproj"
-      Targets="Publish"
-      Properties="Configuration=$(Configuration);PublishDir=$(DesktopPublishDir)"
-    />
+    <MSBuild Projects="..\Desktop\ClinicManager.Win\ClinicManager.Win.csproj" Targets="Publish" Properties="Configuration=$(Configuration);PublishDir=$(DesktopPublishDir)" />
   </Target>
   <ItemGroup>
     <PackageReference Include="WixSharp_wix4" />
     <PackageReference Include="PolySharp" PrivateAssets="all" />
   </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>

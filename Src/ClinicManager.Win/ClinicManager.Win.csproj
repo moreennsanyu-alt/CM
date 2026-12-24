@@ -6,9 +6,8 @@
     <UseWindowsForms>true</UseWindowsForms>
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
-
- <ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ClinicManager\ClinicManager.csproj" />
-  </ItemGroup> 
-  
+  </ItemGroup>
+  <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>
