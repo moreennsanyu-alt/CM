@@ -1,13 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <OutputType>Exe</OutputType>
     <TargetFramework>net48</TargetFramework>
-    <AssemblyName>ClinicMgrSvr</AssemblyName>
-    <UseWindowsForms>true</UseWindowsForms>
-    <OutputType>WinExe</OutputType>
+    <RootNamespace>ClinicManager.Server</RootNamespace>
+    <AssemblyName>ClinicManager.Server</AssemblyName>
+    <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ClinicManager\ClinicManager.csproj" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.ServiceProcess" />
   </ItemGroup>
-  <Import Project="..\..\.paket\Paket.Restore.targets" />
+  <ItemGroup>
+    <None Update="*.bat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
