@@ -1,0 +1,9 @@
+System.ValueTuple
+Microsoft.CSharp
+Humanizer.Core
+Nerdbank.GitVersioning
+
+ThisAssembly.Constants
+ThisAssembly.Git
+ThisAssembly.Strings
+WixSharp_wix4
