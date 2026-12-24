@@ -1,4 +1,5 @@
 Microsoft.Testing.Extensions.HtmlReport
+Microsoft.Testing.Extensions.VideoRecorder
 Microsoft.Testing.Extensions.CodeCoverage
 Shouldly
 Xunit.Combinatorial
