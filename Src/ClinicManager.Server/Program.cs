@@ -34,7 +34,7 @@ namespace ClinicManager.Server
                 if (Environment.UserInteractive)
                     RunConsole(args);
                 else
-                    ServiceBase.Run(new ClinicService());
+                    System.ServiceProcess.ServiceBase.Run(new ClinicService());
 
                 return 0;
             }
