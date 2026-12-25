@@ -53,14 +53,14 @@ public class UITestBase : IDisposable {
         }
         (string application, string folder) info = (WinAppName, Path.GetDirectoryName(WinAppPath));
         
-            if(Directory.Exists(folder)) 
+            if(Directory.Exists(info.folder)) 
             {
                 
             
             foreach(string log in Directory.GetFiles(info.folder, "eXpressAppFramework*.log")) {
                 try {
                     Directory.CreateDirectory(outputDirectory);
-                    File.Copy(log, Path.Combine(outputDirectory, $"{testName}.{application}.{Path.GetFileName(log)}"), true);
+                    File.Copy(log, Path.Combine(outputDirectory, $"{testName}.{info.application}.{Path.GetFileName(log)}"), true);
                 }
                 catch(IOException) {
                 }
