@@ -975,7 +975,7 @@ NUGET
       WixToolset.Mba.Core (>= 4.0.1)
     WixToolset.Dtf.WindowsInstaller (4.0.1)
     WixToolset.Mba.Core (4.0.1)
-    xunit.analyzers (2.4) - restriction: == net48
+    xunit.analyzers (2.4)
     Xunit.Combinatorial (2.2.3-alpha)
       System.Memory (>= 4.6.3)
       xunit.v3.extensibility.core (>= 1.0)
@@ -985,15 +985,10 @@ NUGET
       xunit.v3.extensibility.core (>= 4.0 < 5.0) - restriction: == net48
     Xunit.OpenCategories.V3 (2.4.1.138-beta)
       xunit.v3.extensibility.core (>= 4.0.1)
-    xunit.v3 (4.0.4)
-      xunit.v3.mtp-v2 (4.0.4) - restriction: == net48
-    xunit.v3.assert (4.0.4) - restriction: == net48
-      System.Collections.Immutable (>= 6.0)
-      System.Memory (>= 4.5.5)
-    xunit.v3.assert.source (3.2.2)
+    xunit.v3.assert.source (4.0.4)
     xunit.v3.common (4.0.4)
       Microsoft.Bcl.AsyncInterfaces (>= 6.0)
-    xunit.v3.core.mtp-v2 (4.0.4) - restriction: == net48
+    xunit.v3.core.mtp-v2 (4.0.4)
       Microsoft.Testing.Extensions.Telemetry (>= 2.5.3) - restriction: == net48
       Microsoft.Testing.Extensions.TrxReport.Abstractions (>= 2.5.3) - restriction: == net48
       Microsoft.Testing.Platform (>= 2.5.3) - restriction: == net48
@@ -1002,10 +997,6 @@ NUGET
       xunit.v3.runner.inproc.console (4.0.4) - restriction: == net48
     xunit.v3.extensibility.core (4.0.4)
       xunit.v3.common (4.0.4)
-    xunit.v3.mtp-v2 (4.0.4) - restriction: == net48
-      xunit.analyzers (>= 2.4) - restriction: == net48
-      xunit.v3.assert (4.0.4) - restriction: == net48
-      xunit.v3.core.mtp-v2 (4.0.4) - restriction: == net48
     xunit.v3.runner.common (4.0.4) - restriction: == net48
       Microsoft.Win32.Registry (5.0)
       System.Security.AccessControl (6.0.1)
