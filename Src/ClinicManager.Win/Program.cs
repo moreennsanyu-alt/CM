@@ -20,7 +20,7 @@ namespace ClinicManager.Win
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static int Main(string[] args)
         {
 #if DEBUG
 			DevExpress.ExpressApp.Win.EasyTest.EasyTestRemotingRegistration.Register();
@@ -33,6 +33,9 @@ namespace ClinicManager.Win
                 Tracing.LocalUserAppDataPath = Application.LocalUserAppDataPath;
             }
             Tracing.Initialize();
+
+			Initialization.RunSecurityServer(args);
+			
             ClinicManagerWinApp winApplication = new ClinicManagerWinApp();
             // Refer to the https://documentation.devexpress.com/eXpressAppFramework/CustomDocument112680.aspx help article for more details on how to provide a custom splash form.
             //winApplication.SplashScreen = new DevExpress.ExpressApp.Win.Utils.DXSplashScreen("YourSplashImage.png");
@@ -55,8 +58,13 @@ namespace ClinicManager.Win
             }
             catch (Exception e)
             {
-                winApplication.HandleException(e);
-            }
+                winApplication.StopSplash();
+            winApplication.HandleException(e);
+        }
+        finally {
+            Initialization.KillServerProcess();
+        }
+        return 0;
         }
     }
 }
