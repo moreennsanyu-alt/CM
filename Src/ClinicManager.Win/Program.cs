@@ -27,6 +27,10 @@ namespace ClinicManager.Win
 #endif
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+			DevExpress.XtraEditors.WindowsFormsSettings.CompactUIMode =
+            DevExpress.Utils.DefaultBoolean.True;
+
+DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("WXI");
             EditModelPermission.AlwaysGranted = System.Diagnostics.Debugger.IsAttached;
             if (Tracing.GetFileLocationFromSettings() == DevExpress.Persistent.Base.FileLocation.CurrentUserApplicationDataFolder)
             {
