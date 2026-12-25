@@ -134,7 +134,9 @@ nuget Verify.XunitV3 33.4.0
 nuget Xunit.Combinatorial 2.2.3-alpha
 nuget Xunit.DependencyInjection 12.0.1
 nuget Xunit.OpenCategories.V3 2.4.1.138-beta
-nuget xunit.v3 4.0.4
+nuget xunit.v3.core.mtp-v2 4.0.4
+nuget xunit.analyzers 2.4.0
+nuget xunit.v3.assert.source 4.0.4
 nuget xunit.v3.extensibility.core 4.0.4
 
 // API docs / PDF / SQLite / installer
