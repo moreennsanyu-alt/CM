@@ -30,7 +30,7 @@ namespace ClinicManager.Win
 			DevExpress.XtraEditors.WindowsFormsSettings.CompactUIMode =
             DevExpress.Utils.DefaultBoolean.True;
 
-DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("WXI");
+            DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("WXI");
             EditModelPermission.AlwaysGranted = System.Diagnostics.Debugger.IsAttached;
             if (Tracing.GetFileLocationFromSettings() == DevExpress.Persistent.Base.FileLocation.CurrentUserApplicationDataFolder)
             {
@@ -41,6 +41,11 @@ DevExpress.LookAndFeel.UserLookAndFeel.Default.SetSkinStyle("WXI");
 			Initialization.RunSecurityServer(args);
 			
             ClinicManagerWinApp winApplication = new ClinicManagerWinApp();
+			
+			winApplication
+              .CenterAllWindows()
+              .CenterMainForm(85);
+			
             // Refer to the https://documentation.devexpress.com/eXpressAppFramework/CustomDocument112680.aspx help article for more details on how to provide a custom splash form.
             //winApplication.SplashScreen = new DevExpress.ExpressApp.Win.Utils.DXSplashScreen("YourSplashImage.png");
             try
