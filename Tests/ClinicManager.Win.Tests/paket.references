@@ -9,5 +9,7 @@ ThisAssembly.Constants
 Shouldly
 Xunit.Combinatorial
 Xunit.OpenCategories.V3
-xunit.v3
+xunit.v3.core.mtp-v2
+xunit.analyzers
+xunit.v3.assert.source
 ThisAssembly.Constants
