@@ -20,7 +20,7 @@ public class Initialization {
             arguments = string.Concat(string.Join(" ", args.Select(a => "\"" + a + "\"")));
         }
         
-        workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, @$"..\..\ClinicManager.Server\debug");
+        var workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, @$"..\..\ClinicManager.Server\debug");
             
         string fileName = Path.Combine(workingDirectory, "ClinicMgrSvr.exe");
         if(!File.Exists(fileName)) {
