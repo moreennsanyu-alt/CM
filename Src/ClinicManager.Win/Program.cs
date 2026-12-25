@@ -22,7 +22,7 @@ namespace ClinicManager.Win
         [STAThread]
         static void Main()
         {
-#if EASYTEST
+#if DEBUG
 			DevExpress.ExpressApp.Win.EasyTest.EasyTestRemotingRegistration.Register();
 #endif
             Application.EnableVisualStyles();
