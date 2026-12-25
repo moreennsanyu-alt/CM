@@ -24,7 +24,7 @@ public class Initialization {
             
         string fileName = Path.Combine(workingDirectory, "ClinicMgrSvr.exe");
         if(!File.Exists(fileName)) {
-            throw new FileNotFoundException("Could not start a server process. The ClinicMgrSvr.exe file is missing.\r\nPlease ensure that you have built the ClinicManager.Win project.");
+            throw new FileNotFoundException($"Could not start a server process. The {fileName} file is missing.\r\nPlease ensure that you have built the ClinicManager.Win project.");
         }
         Process proc = DevExpress.Data.Utils.SafeProcess.Start(fileName, arguments, (info) => {
             info.WindowStyle = ProcessWindowStyle.Minimized;
