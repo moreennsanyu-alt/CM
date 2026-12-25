@@ -39,32 +39,35 @@ public class UITestBase : IDisposable {
             }
         }
     }
-    // The application's eXpressAppFramework.log explains a failed start, but the CI job uploads OUTPUT_DIRECTORY
-    // only, and this class is not a BaseFixture, which copies the logs itself. Copied after the applications are
-    // closed, so the log is complete.
-    void CopyApplicationLogs() {
-        string? outputDirectory = BuildInfo.TestResultsDir;
-        
-        string testName = TestContext.Current.Test?.TestDisplayName ?? "test";
-        foreach(char invalid in Path.GetInvalidFileNameChars()) {
-            testName = testName.Replace(invalid, '_');
+    
+    // Called after the applications are closed, so the logs are complete
+void CopyApplicationLogs() {
+    CopyLogs(WinAppPath, $"{WinAppName}.Desktop");
+    CopyLogs(ServerAppPath, "ClinicMgrSvr.Server");
+}
+
+static void CopyLogs(string appPath, string label) {
+    string? appFolder = Path.GetDirectoryName(appPath);
+    if(!Directory.Exists(appFolder)) {
+        return;
+    }
+
+    string testName = string.Join("_",
+        (TestContext.Current.Test?.TestDisplayName ?? "test")
+            .Split(Path.GetInvalidFileNameChars()));
+    string outputDirectory = BuildInfo.TestResultsDir;
+
+    foreach(string log in Directory.GetFiles(appFolder, "eXpressAppFramework*.log")) {
+        try {
+            Directory.CreateDirectory(outputDirectory);
+            File.Copy(log, Path.Combine(outputDirectory,
+                $"{testName}.{label}.{Path.GetFileName(log)}"), true);
         }
-        (string application, string folder) info = (WinAppName, Path.GetDirectoryName(WinAppPath));
-        
-            if(Directory.Exists(info.folder)) 
-            {
-                
-            
-            foreach(string log in Directory.GetFiles(info.folder, "eXpressAppFramework*.log")) {
-                try {
-                    Directory.CreateDirectory(outputDirectory);
-                    File.Copy(log, Path.Combine(outputDirectory, $"{testName}.{info.application}.Desktop.{Path.GetFileName(log)}"), true);
-                }
-                catch(IOException) {
-                }
-            }
+        catch(IOException) {
+            // A log that can't be copied must not fail the test
         }
     }
+}
     
 
     [Fact]
