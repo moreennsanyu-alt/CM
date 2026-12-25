@@ -74,6 +74,11 @@ public class UITestBase : IDisposable {
     {
         var appContext = FixtureContext.CreateApplicationContext(WinAppName);
         appContext.RunApplication();
+
+        appContext.GetForm().FillForm(("User Name", "Admin"));
+        //appContext.GetForm().FillForm(("Password", ""));
+        appContext.GetAction("Log In").Execute();
+        
     }
 
 
