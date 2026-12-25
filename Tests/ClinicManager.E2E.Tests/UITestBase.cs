@@ -43,10 +43,8 @@ public class UITestBase : IDisposable {
     // only, and this class is not a BaseFixture, which copies the logs itself. Copied after the applications are
     // closed, so the log is complete.
     void CopyApplicationLogs() {
-        string? outputDirectory = Environment.GetEnvironmentVariable("OUTPUT_DIRECTORY");
-        if(string.IsNullOrEmpty(outputDirectory)) {
-            return;
-        }
+        string? outputDirectory = BuildInfo.TestResultsDir;
+        
         string testName = TestContext.Current.Test?.TestDisplayName ?? "test";
         foreach(char invalid in Path.GetInvalidFileNameChars()) {
             testName = testName.Replace(invalid, '_');
