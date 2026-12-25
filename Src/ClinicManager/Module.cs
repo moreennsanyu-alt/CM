@@ -19,31 +19,39 @@ using System.Reflection;
 using DevExpress.ExpressApp.Security.Strategy;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 
-namespace ClinicManager {
-    public sealed partial class ClinicManagerModule : ModuleBase 
-    {
+namespace ClinicManager;
 
+public sealed partial class ClinicManagerModule : ModuleBase 
+{
         public const string AppName = "ClinicManager";
         
-        public ClinicManagerModule() {
+        public ClinicManagerModule()
+        {
             InitializeComponent();
         }
-        protected override IEnumerable<Type> GetDeclaredExportedTypes() {
+    
+        protected override IEnumerable<Type> GetDeclaredExportedTypes() 
+        {
             List<Type> result = new List<Type>(base.GetDeclaredExportedTypes());
             result.AddRange(new Type[] { typeof(PermissionPolicyUser), typeof(PermissionPolicyRole) });
             return result;
         }
-    }
-    public override IEnumerable<ModuleUpdater> GetModuleUpdaters(IObjectSpace objectSpace, Version versionFromDB) {
-        ModuleUpdater updater = new Db.Updater(objectSpace, versionFromDB);
-        return new ModuleUpdater[] { updater };
-    }
-    public override void Setup(XafApplication application) {
-        base.Setup(application);
-        // Manage various aspects of the application UI and behavior at the module level.
-    }
-    public override void CustomizeTypesInfo(ITypesInfo typesInfo) {
-        base.CustomizeTypesInfo(typesInfo);
-        CalculatedPersistentAliasHelper.CustomizeTypesInfo(typesInfo);
-    }
+    
+        public override IEnumerable<ModuleUpdater> GetModuleUpdaters(IObjectSpace objectSpace, Version versionFromDB)
+        {
+            ModuleUpdater updater = new Db.Updater(objectSpace, versionFromDB);
+            return new ModuleUpdater[] { updater };
+        }
+    
+        public override void Setup(XafApplication application) 
+        {
+            base.Setup(application);
+            // Manage various aspects of the application UI and behavior at the module level.
+        }
+   
+        public override void CustomizeTypesInfo(ITypesInfo typesInfo) 
+        {
+            base.CustomizeTypesInfo(typesInfo);
+            CalculatedPersistentAliasHelper.CustomizeTypesInfo(typesInfo);
+        }
 }
