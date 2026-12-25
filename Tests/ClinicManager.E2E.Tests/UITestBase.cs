@@ -67,7 +67,7 @@ public class UITestBase : IDisposable {
             }
         }
     }
-    }
+    
 
     [Fact]
     public void Test1()
