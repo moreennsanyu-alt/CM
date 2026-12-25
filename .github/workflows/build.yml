@@ -32,6 +32,14 @@ jobs:
             **/packages.lock.json
             Directory.Packages.props
             Directory.Build.props
+            
+      - name: Setup FFmpeg
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release # Optional: pin a specific version like "7.1" or use "release"
+
+      - name: Verify FFmpeg
+        run: ffmpeg -version
 
       - name: Extract Split Archive
         shell: pwsh
