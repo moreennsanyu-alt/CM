@@ -189,7 +189,7 @@ class Build : FalloutBuild
                                     //.SetProperty("RunWorkingDirectory", ArtifactsDirectory / "bin" / "ClinicManager.Win" / "debug" )
                                     .SetProcessAdditionalArguments(
                                         "--",
-                                        "--capture-video",
+                                        "--capture-video always",
                                         "--coverage",
                                         "--coverage-output-format cobertura",
                                         $"--coverage-output {CoverageDirectory / $"{v.project.Name}_{v.framework}.cobertura.xml"}",
