@@ -80,7 +80,7 @@ public class UITestBase : IDisposable {
 
     string WinAppPath {
         get {
-            return @$"{Environment.CurrentDirectory}\..\..\..\..\OutlookInspiredDemo.Win\bin\EasyTest\OutlookInspiredDemo.Win.exe";
+            return @$"{Environment.CurrentDirectory}\..\..\ClinicManager.Win\debug\ClinicMgr.exe";
         }
     }
 }
