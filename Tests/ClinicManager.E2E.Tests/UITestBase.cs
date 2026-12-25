@@ -76,7 +76,8 @@ public class UITestBase : IDisposable {
         appContext.GetForm().FillForm(("User Name", "Admin"));
         //appContext.GetForm().FillForm(("Password", ""));
         appContext.GetAction("Log In").Execute();
-        
+
+        System.Threading.Thread.Sleep(3000);
     }
 
 
