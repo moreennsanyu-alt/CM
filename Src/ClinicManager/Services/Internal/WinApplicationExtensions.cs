@@ -13,7 +13,9 @@ public static class WinApplicationExtensions {
         /// without restoring saved user positions.
         /// </summary>
         public WinApplication CenterAllWindows() {
-            ArgumentNullException.ThrowIfNull(application);
+            if (application is null) {
+                throw new ArgumentNullException(nameof(application));
+            }
 
             application.CustomizeTemplate += (_, e) => {
                 if (e.Template is not Form form || !form.TopLevel || form.IsMdiChild) {
@@ -47,9 +49,16 @@ public static class WinApplicationExtensions {
         /// and centers it on the primary screen.
         /// </summary>
         public WinApplication CenterMainForm(int percentage = 90) {
-            ArgumentNullException.ThrowIfNull(application);
-            ArgumentOutOfRangeException.ThrowIfLessThan(percentage, 10);
-            ArgumentOutOfRangeException.ThrowIfGreaterThan(percentage, 100);
+            if (application is null) {
+                throw new ArgumentNullException(nameof(application));
+            }
+
+            if (percentage < 10 || percentage > 100) {
+                throw new ArgumentOutOfRangeException(
+                    nameof(percentage),
+                    percentage,
+                    "Percentage must be between 10 and 100.");
+            }
 
             application.CustomizeTemplate += (_, e) => {
                 if (e.Context != TemplateContext.ApplicationWindow || e.Template is not Form mainForm) {
