@@ -11,6 +11,8 @@ using System.Collections;
 using DevExpress.ExpressApp.Security.ClientServer;
 using DevExpress.ExpressApp.Security.ClientServer.Wcf;
 using System.ServiceModel;
+using System.Threading;
+using System.Security.AccessControl;
 
 namespace ClinicManager.Win
 {
@@ -50,6 +52,8 @@ namespace ClinicManager.Win
             //winApplication.SplashScreen = new DevExpress.ExpressApp.Win.Utils.DXSplashScreen("YourSplashImage.png");
             try
             {
+				WaitForServer(TimeSpan.FromSeconds(120));
+				
                 string connectionString = "net.tcp://127.0.0.1:1451/DataServer";
                 WcfSecuredClient wcfSecuredClient = new WcfSecuredClient(WcfDataServerHelper.CreateNetTcpBinding(), new EndpointAddress(connectionString));
                 MiddleTierClientSecurity security = new MiddleTierClientSecurity(wcfSecuredClient);
@@ -75,5 +79,28 @@ namespace ClinicManager.Win
         }
         return 0;
         }
+
+		private static void WaitForServer(TimeSpan timeout)
+{
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+
+    while (sw.Elapsed < timeout)
+    {
+        if (EventWaitHandle.TryOpenExisting(@"Global\ClinicManager.ServerReady",
+                EventWaitHandleRights.Synchronize, out var handle))
+        {
+            using (handle)
+            {
+                if (handle.WaitOne(500)) return;
+            }
+        }
+        else
+        {
+            Thread.Sleep(500); // server hasn't created the event yet
+        }
+    }
+
+    throw new TimeoutException("Server did not start in time.");
+		}
     }
 }
