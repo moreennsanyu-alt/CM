@@ -317,6 +317,6 @@ public sealed class LayoutSpecException(string message) : Exception(message);
 /// to leave that view to XAF. Registry entries win over this for the same type.
 /// </summary>
 public interface ISupportViewLayoutCustomization {
-    static abstract DetailLayoutSpec? BuildDetailViewLayout();
-    static abstract ListColumnsSpec? BuildListViewColumns();
+     DetailLayoutSpec? BuildDetailViewLayout();
+     ListColumnsSpec? BuildListViewColumns();
 }
