@@ -1,5 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Application>
   <NavigationItems NavigationStyle="Accordion" />
-  <Options UIType="TabbedMDI" FormStyle="Ribbon" Skin="WXI" />
+  <Options Skin="WXI"  ShowTabImage="True" UIType="TabbedMDI" FormStyle="Ribbon">
+    <LayoutManagerOptions EnableLayoutGroupImages="True" GroupStyle="Title" ItemToBorderHorizontalDistance="12" ItemToItemHorizontalDistance="24" />
+  </Options>
+  <ActionDesign>
+    <Actions>
+      <Action Id="Cancel" Caption="Undo" />
+      <Action Id="ChangeVariant" Caption="Variants" ImageName="Navigation_Group_ViewVariant" />
+      <Action Id="RichEdit_Open" Caption="Load Document"  />
+      <Action Id="SaveAs" Caption="Save Document" />
+      <Action Id="SaveTo" Caption="Save Attachment" />
+      <Action Id="ShowInReportV2" Caption="Show in Report" />
+      <Action Id="Open" Caption="Attachment" />
+      <Action Id="ShowReportDesignerV2" Caption="Edit in Designer" />
+    </Actions>
+    <ActionToContainerMapping>
+      <ActionContainer Id="Close">
+        <ActionLink ActionId="Close" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="Edit">
+        <ActionLink ActionId="AddFromFile" Index="0" IsNewNode="True" />
+        <ActionLink ActionId="CopyPredefinedReport" Index="1" IsNewNode="True" />
+        <ActionLink ActionId="Save" Index="2" IsNewNode="True" />
+        <ActionLink ActionId="SaveAndClose" Index="3" IsNewNode="True" />
+        <ActionLink ActionId="SaveAndNew" Index="4" IsNewNode="True" />
+        <ActionLink ActionId="ChangePasswordByUser" Removed="True" />
+        <ActionLink ActionId="EditReportControllerV2.Edit" Removed="True" />
+        <ActionLink ActionId="HideItemsFromDashboard" Removed="True" />
+        <ActionLink ActionId="OrganizeDashboard" Removed="True" />
+        <ActionLink ActionId="ResetPassword" Removed="True" />
+        <ActionLink ActionId="SetTaskAction" Removed="True" />
+        <ActionLink ActionId="ShowAllContexts" Removed="True" />
+        <ActionLink ActionId="ShowItemsOnDashboard" Removed="True" />
+        <ActionLink ActionId="Delete" Index="8" />
+        <ActionLink ActionId="Delete Item" Index="9" />
+      </ActionContainer>
+      <ActionContainer Id="Filters">
+        <ActionLink ActionId="SetFilter" Index="0" />
+        <ActionLink ActionId="FullTextSearch" Index="1" IsNewNode="True"/>
+      </ActionContainer>
+      <ActionContainer Id="FullTextSearch">
+        <ActionLink ActionId="FullTextSearch" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="ObjectsCreation">
+        <ActionLink ActionId="AddFromFile" Removed="True" />
+        <ActionLink ActionId="RichEdit_Open" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="OpenObject">
+        <ActionLink ActionId="Open" Removed="True" />
+        <ActionLink ActionId="OpenObject" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="Hidden" IsNewNode="True">
+        <ActionLink ActionId="OpenObject" IsNewNode="True" />
+        <ActionLink ActionId="ResetViewSettings" IsNewNode="True" />
+      </ActionContainer>
+      <ActionContainer Id="RecordEdit">
+        <ActionLink ActionId="SaveTo" Index="0" IsNewNode="True" />
+        <ActionLink ActionId="ShowInDocument" Index="1" IsNewNode="True" />
+        <ActionLink ActionId="ShowReportDesignerV2" Index="2" IsNewNode="True" />
+        <ActionLink ActionId="EditReportControllerV2.Edit" Index="3" IsNewNode="True" />
+        <ActionLink ActionId="ChangePasswordByUser" Index="9" IsNewNode="True" />
+        <ActionLink ActionId="ResetPassword" Index="10" IsNewNode="True" />
+        <ActionLink ActionId="OrganizeDashboard" Index="11" IsNewNode="True" />
+        <ActionLink ActionId="ShowItemsOnDashboard" Index="12" IsNewNode="True" />
+        <ActionLink ActionId="HideItemsFromDashboard" Index="13" IsNewNode="True" />
+        <ActionLink ActionId="RichEdit_Open" Index="14" IsNewNode="True" />
+        <ActionLink ActionId="SaveAs" Index="15" IsNewNode="True"/>
+        <ActionLink ActionId="ShowAllContexts" Index="16" IsNewNode="True" />
+        <ActionLink ActionId="Cancel" Index="17" IsNewNode="True" />
+        <ActionLink ActionId="Refresh" Index="18" IsNewNode="True" />
+      </ActionContainer>
+      <ActionContainer Id="RecordsNavigation">
+        <ActionLink ActionId="Open" Index="3" IsNewNode="True" />
+      </ActionContainer>
+      <ActionContainer Id="Reports">
+        <ActionLink ActionId="CopyPredefinedReport" Removed="True" />
+        <ActionLink ActionId="ExecuteReportV2" Removed="True" />
+        <ActionLink ActionId="ShowInDocument" Removed="True" />
+        <ActionLink ActionId="ShowInReportV2" Removed="True" />
+        <ActionLink ActionId="ShowReportDesignerV2" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="Save">
+        <ActionLink ActionId="Save" Removed="True" />
+        <ActionLink ActionId="SaveAndClose" Removed="True" />
+        <ActionLink ActionId="SaveAndNew" Removed="True" />
+        <ActionLink ActionId="SaveAs" Removed="True" />
+        <ActionLink ActionId="SaveTo" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="UndoRedo">
+        <ActionLink ActionId="Cancel" Removed="True" />
+      </ActionContainer>
+      <ActionContainer Id="View">
+        <ActionLink ActionId="Refresh" Removed="True" />
+        <ActionLink ActionId="ExecuteReportV2" Index="0" IsNewNode="True" />
+        <ActionLink ActionId="ShowInReportV2" Index="1" IsNewNode="True" />
+        <ActionLink ActionId="ChangeVariant" Index="2" />
+        <ActionLink ActionId="Close" Index="3" IsNewNode="True" />
+        <ActionLink ActionId="ResetViewSettings" Removed ="True" />
+      </ActionContainer>
+      <ActionContainer Id="LookupFullTextSearch" IsNewNode="True">
+        <ActionLink ActionId="FullTextSearch" IsNewNode="True" />
+      </ActionContainer>
+    </ActionToContainerMapping>
+  </ActionDesign>
 </Application>
