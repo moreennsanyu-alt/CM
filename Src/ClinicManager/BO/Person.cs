@@ -9,8 +9,8 @@ using G = DevExpress.Persistent.Base.LayoutGroupType;
 
 namespace ClinicManager.BO
 {
-    [DefaultClassOptions, XafDefaultProperty(nameof(FullName))]
-    public class Person : Party
+    [XafDefaultProperty(nameof(FullName))]
+    public abstract class Person : Party
     {
         public Person(Session s) : base(s) { }
 
