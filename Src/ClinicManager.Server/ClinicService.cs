@@ -72,6 +72,14 @@ namespace ClinicManager.Server
                 OpenHost(connectionString);
 
                 Tracing.Tracer.LogText($"Server started at {Endpoint}");
+                var assemblies = string.Join(Environment.NewLine,
+                                   AppDomain.CurrentDomain.GetAssemblies()
+                                     .OrderBy(a => a.FullName)
+                                     .Select(a => $"{a.FullName} [{a.GetName().ProcessorArchitecture}] " +
+                                     (a.IsDynamic ? "(dynamic)" : a.Location)));
+
+                Tracing.Tracer.LogText(assemblies);
+               
             }
             catch (Exception ex)
             {
