@@ -19,6 +19,9 @@ using DevExpress.ExpressApp.Win.SystemModule;
 using ClinicManager;
 using DevExpress.ExpressApp.MiddleTier;
 using System.Configuration;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Threading;
 
 
 namespace ClinicManager.Server
@@ -37,6 +40,23 @@ namespace ClinicManager.Server
             DevExpress.Persistent.Base.PasswordCryptographer.EnableRfc2898 = true;
             DevExpress.Persistent.Base.PasswordCryptographer.SupportLegacySha512 = false;
         }
+
+        public const string ReadyEventName = @"Global\ClinicManager.ServerReady";
+private EventWaitHandle _ready;
+
+private static EventWaitHandle CreateReadyEvent()
+{
+    var security = new EventWaitHandleSecurity();
+    security.AddAccessRule(new EventWaitHandleAccessRule(
+        WindowsIdentity.GetCurrent().User,
+        EventWaitHandleRights.FullControl, AccessControlType.Allow));
+    security.AddAccessRule(new EventWaitHandleAccessRule(
+        new SecurityIdentifier(WellKnownSidType.AuthenticatedUserSid, null),
+        EventWaitHandleRights.Synchronize, AccessControlType.Allow));
+
+    return new EventWaitHandle(false, EventResetMode.ManualReset,
+        ReadyEventName, out _, security);
+}
         
         public ClinicService()
         {
@@ -67,10 +87,11 @@ namespace ClinicManager.Server
                 var connectionString = ConfigurationManager
                                            .ConnectionStrings["ConnectionString"].ConnectionString;
                 
-
+_ready = CreateReadyEvent();
+_ready.Reset();              // clears a stale signal
                 UpdateDatabase(connectionString);
                 OpenHost(connectionString);
-
+_ready.Set();                // server is now listening
                 Tracing.Tracer.LogText($"Server started at {Endpoint}");
                 var assemblies = string.Join(Environment.NewLine,
                                    AppDomain.CurrentDomain.GetAssemblies()
