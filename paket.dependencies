@@ -96,7 +96,7 @@ nuget Microsoft.CSharp 4.7.0
 nuget Microsoft.VisualBasic 10.3.0
 nuget Microsoft.Win32.Registry 5.0.0
 nuget Microsoft.Windows.Compatibility 9.0.23
-nuget SQLite3MC.PCLRaw.bundle 2.7.1
+nuget SQLite3MC.PCLRaw.bundle 2.8.0
 nuget Microsoft.Data.Sqlite.Core 9.0.23
 nuget WindowsBase 4.6.1055.0
 
