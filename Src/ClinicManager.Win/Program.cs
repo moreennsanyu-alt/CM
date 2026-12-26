@@ -125,7 +125,7 @@ namespace ClinicManager.Win
 
     throw new TimeoutException("Server did not start in time.");
 		}
-    }
+    
 	private static void WinApplication_CustomizeTemplate(object sender, CustomizeTemplateEventArgs e) {
         if(e.Context == TemplateContext.ApplicationWindow || e.Context == TemplateContext.View) {
             var ribbonForm = e.Template as RibbonForm;
@@ -159,4 +159,5 @@ namespace ClinicManager.Win
             }
         }
 	}
+}
 }
