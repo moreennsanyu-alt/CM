@@ -21,6 +21,9 @@ NsDepCop
 PolySharp
 Utf8StringInterpolation
 
+SQLite3MC.PCLRaw.bundle
+Microsoft.Data.Sqlite.Core
+
 ThisAssembly.Constants
 ThisAssembly.Git
 ThisAssembly.Strings
