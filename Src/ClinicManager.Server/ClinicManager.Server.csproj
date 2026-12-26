@@ -6,6 +6,7 @@
     <RootNamespace>ClinicManager.Server</RootNamespace>
     <AssemblyName>ClinicMgrSvr</AssemblyName>
     <LangVersion>latest</LangVersion>
+    <PlatformTarget>x86</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System.Configuration.Install" />
