@@ -17,6 +17,9 @@
     <Project Path="Src/ClinicManager.Win/ClinicManager.Win.csproj" />
     <Project Path="Src/ClinicManager.Server/ClinicManager.Server.csproj" />
  </Folder>
+ <Folder Name="/Modules/">
+    <Project Path="Src/Modules/LayoutBuilder.Core/LayoutBuilder.Core.csproj" />
+ </Folder>
   <Folder Name="/Installers/">
     <Project Path="Src/ClinicManager.Setup/ClinicManager.Setup.csproj">
       <Build Solution="*|*" Project="false" />
