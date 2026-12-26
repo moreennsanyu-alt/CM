@@ -13,6 +13,28 @@ using DevExpress.ExpressApp.Security.ClientServer.Wcf;
 using System.ServiceModel;
 using System.Threading;
 using System.Security.AccessControl;
+﻿
+using System.Globalization;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Security.Principal;
+using Demos.Data;
+using DevExpress.ExpressApp;
+using DevExpress.ExpressApp.ApplicationBuilder;
+using DevExpress.ExpressApp.Design;
+using DevExpress.ExpressApp.Security.ClientServer;
+using DevExpress.ExpressApp.Templates.ActionControls;
+using DevExpress.ExpressApp.Updating;
+using DevExpress.ExpressApp.Win.ApplicationBuilder;
+using DevExpress.ExpressApp.Win.Templates;
+using DevExpress.ExpressApp.Win.Templates.Bars.ActionControls;
+using DevExpress.Persistent.BaseImpl.PermissionPolicy;
+using DevExpress.XtraBars;
+using DevExpress.XtraBars.Ribbon;
+using DevExpress.Data.Utils;
+using DevExpress.XtraEditors;
 
 namespace ClinicManager.Win
 {
@@ -47,7 +69,8 @@ namespace ClinicManager.Win
 			winApplication
               .CenterAllWindows()
               .CenterMainForm(85);
-			
+			winApplication.CustomizeTemplate += new EventHandler<CustomizeTemplateEventArgs>(WinApplication_CustomizeTemplate);
+       
             // Refer to the https://documentation.devexpress.com/eXpressAppFramework/CustomDocument112680.aspx help article for more details on how to provide a custom splash form.
             //winApplication.SplashScreen = new DevExpress.ExpressApp.Win.Utils.DXSplashScreen("YourSplashImage.png");
             try
@@ -103,4 +126,37 @@ namespace ClinicManager.Win
     throw new TimeoutException("Server did not start in time.");
 		}
     }
+	private static void WinApplication_CustomizeTemplate(object sender, CustomizeTemplateEventArgs e) {
+        if(e.Context == TemplateContext.ApplicationWindow || e.Context == TemplateContext.View) {
+            var ribbonForm = e.Template as RibbonForm;
+            var actionControlsSite = ribbonForm as IActionControlsSite;
+            if((ribbonForm != null) && (actionControlsSite != null)) {
+                var filtersActionControlContainer = actionControlsSite.ActionContainers.FirstOrDefault(x => x.ActionCategory == "Filters");
+                if(filtersActionControlContainer is BarLinkActionControlContainer) {
+                    BarLinkActionControlContainer barFiltersActionControlContainer = (BarLinkActionControlContainer)filtersActionControlContainer;
+                    BarLinkContainerItem barFiltersItem = barFiltersActionControlContainer.BarContainerItem;
+                    RibbonControl ribbonControl = ribbonForm.Ribbon;
+                    foreach(RibbonPage page in ribbonControl.Pages) {
+                        foreach(RibbonPageGroup group in page.Groups) {
+                            var barFiltersItemLink = group.ItemLinks.FirstOrDefault(x => x.Item == barFiltersItem);
+                            if(barFiltersItemLink != null) {
+                                group.ItemLinks.Remove(barFiltersItemLink);
+                            }
+                        }
+                    }
+                    ribbonForm.Ribbon.PageHeaderItemLinks.Add(barFiltersItem);
+                }
+
+            }
+        }
+        else if((e.Context == TemplateContext.LookupControl) || (e.Context == TemplateContext.LookupWindow)) {
+            var lookupControlTemplate = e.Template as LookupControlTemplate;
+            if(lookupControlTemplate == null && e.Template is LookupForm) {
+                lookupControlTemplate = ((LookupForm)e.Template).FrameTemplate;
+            }
+            if(lookupControlTemplate != null) {
+                lookupControlTemplate.SearchActionContainer.ContainerId = "LookupFullTextSearch";
+            }
+        }
+	}
 }
