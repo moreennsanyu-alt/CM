@@ -18,6 +18,8 @@ using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 using DevExpress.ExpressApp.Win.SystemModule;
 using ClinicManager;
 using DevExpress.ExpressApp.MiddleTier;
+using System.Configuration;
+
 
 namespace ClinicManager.Server
 {
@@ -62,8 +64,9 @@ namespace ClinicManager.Server
                 ValueManager.ValueManagerType =
                     typeof(MultiThreadValueManager<>).GetGenericTypeDefinition();
 
-                // In-memory data is lost whenever the service restarts
-                var connectionString = InMemoryDataStoreProvider.ConnectionString;
+                var connectionString = ConfigurationManager
+                                           .ConnectionStrings["ConnectionString"].ConnectionString;
+                
 
                 UpdateDatabase(connectionString);
                 OpenHost(connectionString);
