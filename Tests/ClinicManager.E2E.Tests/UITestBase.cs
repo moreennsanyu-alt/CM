@@ -79,7 +79,11 @@ static void CopyLogs(string appPath, string label) {
         appContext.GetForm().FillForm(("User Name", "Admin"));
         //appContext.GetForm().FillForm(("Password", ""));
         appContext.GetAction("Log In").Execute();
+        
+        appContext.Navigate("Employee");
 
+        appContext.GetAction("New").Execute();
+        
         System.Threading.Thread.Sleep(3000);
     }
 
