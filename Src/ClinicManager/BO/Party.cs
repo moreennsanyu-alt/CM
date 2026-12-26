@@ -4,8 +4,6 @@ using DevExpress.Persistent.Base;
 using DevExpress.Persistent.BaseImpl;
 using DevExpress.Persistent.Validation;
 using DevExpress.Xpo;
-using L = DevExpress.Persistent.Base.LayoutColumnPosition;
-using G = DevExpress.Persistent.Base.LayoutGroupType;
 
 namespace ClinicManager.BO
 {
@@ -16,7 +14,7 @@ namespace ClinicManager.BO
         byte[] photo;
         [Size(SizeAttribute.Unlimited)]
         [ImageEditor(ListViewImageEditorCustomHeight = 40, DetailViewImageEditorFixedHeight = 160)]
-        [DetailViewLayout(L.Left, "Photo", G.SimpleEditorsGroup, 0)]
+        [DetailViewLayout(LayoutColumnPosition.Left, "Photo", LayoutGroupType.SimpleEditorsGroup, 0)]
         public byte[] Photo { get => photo; set => SetPropertyValue(nameof(Photo), ref photo, value); }
     }
 }
