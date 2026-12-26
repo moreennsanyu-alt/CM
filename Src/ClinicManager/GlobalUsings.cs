@@ -1,3 +1,5 @@
+global using DevExpress.ExpressApp.Model;
+
 global using ClinicManager.Db;
 global using ClinicManager.BO;
 global using ClinicManager.Services.Internal;
