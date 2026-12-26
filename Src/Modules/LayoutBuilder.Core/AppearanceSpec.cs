@@ -1,7 +1,7 @@
 using System.Drawing;
 using System.Globalization;
 
-namespace ClinicManager.Modules.LayoutBuilder.Core.Core;
+namespace ClinicManager.Modules.LayoutBuilder.Core;
 
 // APPEAR-001: conditional appearance rules, plain records like the layout specs. XAF's Conditional Appearance module applies
 // them; the add-on XafLayoutBuilder.Appearance writes them into the Application Model.
