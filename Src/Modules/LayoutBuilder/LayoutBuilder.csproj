@@ -1,20 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net48</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
     <Description>XAF module: generator updaters, layout registry, startup check, export action.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp" Version="$(DevExpressPackageRange)" />
-    <PackageReference Include="DevExpress.Persistent.Base" Version="$(DevExpressPackageRange)" />
+    <ProjectReference Include="..\LayoutBuilder.Core\LayoutBuilder.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\XafLayoutBuilder.Core\XafLayoutBuilder.Core.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <InternalsVisibleTo Include="XafLayoutBuilder.Tests" />
-    <InternalsVisibleTo Include="XafLayoutBuilder.Appearance" />
+    <InternalsVisibleTo Include="LayoutBuilder.Tests" />
+    <InternalsVisibleTo Include="LayoutBuilder.Appearance" />
   </ItemGroup>
 </Project>
