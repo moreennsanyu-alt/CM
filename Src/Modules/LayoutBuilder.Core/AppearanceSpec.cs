@@ -50,7 +50,7 @@ public sealed record AppearanceSpec(string TypeName, IReadOnlyList<AppearanceRul
 /// Registry entries win over this for the same type.
 /// </summary>
 public interface ISupportAppearanceRules {
-    static abstract AppearanceSpec? BuildAppearanceRules();
+     AppearanceSpec? BuildAppearanceRules();
 }
 
 /// <summary>The colour text a rule takes: a known colour name (Red, DarkOrange) or #RRGGBB, #AARRGGBB with transparency.</summary>
