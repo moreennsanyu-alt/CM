@@ -34,7 +34,7 @@ namespace ClinicManager.BO
         [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string Department { get => department; set => SetPropertyValue(nameof(Department), ref department, value); }
 
-        [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 2)]
+        [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public DateTime HireDate { get => hireDate; set => SetPropertyValue(nameof(HireDate), ref hireDate, value); }
 
         [DetailViewLayout(LayoutColumnPosition.Left, "Status", LayoutGroupType.SimpleEditorsGroup, 2)]
