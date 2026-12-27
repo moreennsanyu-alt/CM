@@ -16,9 +16,9 @@ namespace ClinicManager.Controllers
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         }
 
-        protected override void OnViewControlsCreating()
+        protected override void OnActivated()
         {
-            base.OnViewControlsCreating();
+            base.OnActivated();
 
             if (_targetGroupIds.Count > 0 && View?.Model?.Layout != null)
             {
