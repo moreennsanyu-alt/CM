@@ -37,7 +37,7 @@ namespace ClinicManager.BO
         [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public DateTime HireDate { get => hireDate; set => SetPropertyValue(nameof(HireDate), ref hireDate, value); }
 
-        [DetailViewLayout(LayoutColumnPosition.Left, "Status", LayoutGroupType.SimpleEditorsGroup, 2)]
+        [DetailViewLayout(LayoutColumnPosition.Right, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public bool IsActive { get => isActive; set => SetPropertyValue(nameof(IsActive), ref isActive, value); }
 
         [DetailViewLayout(LayoutColumnPosition.Left, "Status", LayoutGroupType.SimpleEditorsGroup, 2)]
