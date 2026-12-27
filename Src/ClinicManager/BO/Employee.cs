@@ -28,10 +28,10 @@ namespace ClinicManager.BO
         [DetailViewLayout(LayoutColumnPosition.Right, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string EmployeeNo { get => employeeNo; set => SetPropertyValue(nameof(EmployeeNo), ref employeeNo, value); }
 
-        [DetailViewLayout(LayoutColumnPosition.Right, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
+        [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string JobTitle { get => jobTitle; set => SetPropertyValue(nameof(JobTitle), ref jobTitle, value); }
 
-        [DetailViewLayout(LayoutColumnPosition.Right, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
+        [DetailViewLayout(LayoutColumnPosition.Left, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string Department { get => department; set => SetPropertyValue(nameof(Department), ref department, value); }
 
         [DetailViewLayout(LayoutColumnPosition.Left, "Status", LayoutGroupType.SimpleEditorsGroup, 2)]
