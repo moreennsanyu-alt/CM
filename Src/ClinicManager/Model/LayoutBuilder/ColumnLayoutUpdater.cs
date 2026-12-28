@@ -4,6 +4,7 @@ using DevExpress.ExpressApp.Layout;
 using DevExpress.ExpressApp.Model;
 using DevExpress.ExpressApp.Model.Core;
 using DevExpress.ExpressApp.Model.NodeGenerators;
+using FlowDirection = DevExpress.ExpressApp.Layout.FlowDirection;
 
 namespace ClinicManager.Model.Layout;
 
@@ -24,7 +25,7 @@ public class ColumnLayoutUpdater
         if (items.All(x => x.Attr == null)) return;
 
         for (int i = node.NodeCount - 1; i >= 0; i--)
-            node.GetNode(i).Remove();
+    ((IModelNode)node.GetNode(i)).Remove();
 
         var row = layout.AddNode<IModelLayoutGroup>("Main");
         row.Direction = FlowDirection.Horizontal;
@@ -43,9 +44,10 @@ public class ColumnLayoutUpdater
 
             int index = 0;
             foreach (var x in col) {
-                var item = group.AddNode<IModelLayoutViewItem>(x.Item.Id);
-                item.ViewItem = x.Item;
-                item.Index = index++;
+    var item = group.AddNode<IModelLayoutViewItem>(((IModelViewItem)x.Item).Id);
+    item.ViewItem = x.Item;
+    item.Index = index++;
+}
             }
         }
     }
