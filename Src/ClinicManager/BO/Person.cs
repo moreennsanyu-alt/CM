@@ -15,10 +15,11 @@ namespace ClinicManager.BO
         string firstName, lastName, phone, email, address;
         DateTime birthDate;
         Gender gender;
-
+        [Column(2, Size = 50)]
         [RuleRequiredField, DetailViewLayout(LayoutColumnPosition.Left, "Personal", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string FirstName { get => firstName; set => SetPropertyValue(nameof(FirstName), ref firstName, value); }
 
+        [Column(1, Size = 50)]
         [RuleRequiredField, DetailViewLayout(LayoutColumnPosition.Left, "Personal", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string LastName { get => lastName; set => SetPropertyValue(nameof(LastName), ref lastName, value); }
 
