@@ -3,7 +3,7 @@ using DevExpress.ExpressApp.Model;
 
 namespace ClinicManager.Controllers;
 
-public abstract class CustomizeLayoutControllerBase<T> : ObjectViewController<DetailView, T>
+public abstract class CustomizeWinLayoutControllerBase<T> : ObjectViewController<DetailView, T>
 {
     protected override void OnActivated()
     {
@@ -18,31 +18,34 @@ public abstract class CustomizeLayoutControllerBase<T> : ObjectViewController<De
     {
         foreach (IModelNode node in layoutNode)
         {
-            if (node is IModelLayoutItem layoutItem)
+            if (node is IModelWinLayoutItem winLayoutItem)
             {
-                CustomizeLayoutItem(layoutItem);
+                CustomizeLayoutItem(winLayoutItem);
             }
-            else if (node is IModelLayoutGroup layoutGroup)
+            else if (node is IModelWinLayoutGroup winLayoutGroup)
             {
-                CustomizeLayoutGroup(layoutGroup);
-                TraverseLayout(layoutGroup);
+                CustomizeLayoutGroup(winLayoutGroup);
+                TraverseLayout(winLayoutGroup);
             }
             else if (node is IModelTabbedGroup tabbedGroup)
             {
                 foreach (IModelLayoutGroup tab in tabbedGroup)
                 {
-                    CustomizeLayoutGroup(tab);
+                    if (tab is IModelWinLayoutGroup winTab)
+                    {
+                        CustomizeLayoutGroup(winTab);
+                    }
                     TraverseLayout(tab);
                 }
             }
         }
     }
 
-    protected virtual void CustomizeLayoutGroup(IModelLayoutGroup layoutGroup)
+    protected virtual void CustomizeLayoutGroup(IModelWinLayoutGroup layoutGroup)
     {
     }
 
-    protected virtual void CustomizeLayoutItem(IModelLayoutItem layoutItem)
+    protected virtual void CustomizeLayoutItem(IModelWinLayoutItem layoutItem)
     {
     }
 }
