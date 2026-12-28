@@ -1,6 +1,6 @@
 namespace ClinicManager.Features.Employees;
 
-public class EmployeeLayoutController : CustomizeLayoutControllerBase<Employee>
+public class EmployeeDetailLayoutController : CustomizeLayoutControllerBase<Employee>
 {
     protected override void CustomizeLayoutItem(IModelLayoutItem layoutItem)
     {
