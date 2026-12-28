@@ -14,20 +14,23 @@ public abstract class CustomizeWinLayoutControllerBase<T> : ObjectViewController
         }
     }
 
-    private void TraverseLayout(IEnumerable<IModelNode> nodes)
+    private void TraverseLayout(IEnumerable<IModelViewLayoutElement> elements)
     {
-        foreach (IModelNode node in nodes)
+        foreach (IModelViewLayoutElement element in elements)
         {
-            if (node is IModelWinLayoutItem winLayoutItem)
+            if (element is IModelWinLayoutItem winLayoutItem)
             {
                 CustomizeLayoutItem(winLayoutItem);
             }
-            else if (node is IModelWinLayoutGroup winLayoutGroup)
+            else if (element is IModelLayoutGroup layoutGroup)
             {
-                CustomizeLayoutGroup(winLayoutGroup);
-                TraverseLayout(winLayoutGroup);
+                if (layoutGroup is IModelWinLayoutGroup winLayoutGroup)
+                {
+                    CustomizeLayoutGroup(winLayoutGroup);
+                }
+                TraverseLayout(layoutGroup);
             }
-            else if (node is IModelTabbedGroup tabbedGroup)
+            else if (element is IModelTabbedGroup tabbedGroup)
             {
                 foreach (IModelLayoutGroup tab in tabbedGroup)
                 {
