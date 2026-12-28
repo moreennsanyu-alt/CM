@@ -13,4 +13,4 @@ global using ClinicManager.Db;
 global using ClinicManager.Controllers;
 global using ClinicManager.BO;
 global using ClinicManager.Services.Internal;
-//global using ClinicManager.;
+global using ClinicManager.Attributes;
