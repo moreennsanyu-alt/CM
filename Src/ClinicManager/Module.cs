@@ -25,6 +25,11 @@ public sealed partial class ClinicManagerModule : ModuleBase
 {
         public const string AppName = "ClinicManager";
         
+        static ClinicManagerModule()
+        {
+            ModelDetailViewLayoutNodesGenerator.EditorsMaxCountForLayoutInFlow = 2;
+        }
+        
         public ClinicManagerModule()
         {
             InitializeComponent();
