@@ -63,7 +63,12 @@ public sealed partial class ClinicManagerModule : ModuleBase
         }
 
         public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
-    base.AddGeneratorUpdaters(updaters);
-    updaters.Add(new ColumnLayoutUpdater());
+            base.AddGeneratorUpdaters(updaters);
+            updaters.Add(new ColumnLayoutUpdater(
+                FluentDetailViewLayout.For<Contact>()
+                    .HorizontalGroup("ContactDetails", group => group
+                        .Column("Identity", 50, column => column.Property(item => item.Name))
+                        .Column("Communication", 50, column => column.Property(item => item.Email)))
+                    .Build()));
         }
 }
