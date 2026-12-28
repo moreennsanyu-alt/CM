@@ -3,6 +3,7 @@ global using DevExpress.ExpressApp.DC;
 global using DevExpress.ExpressApp;
 global using DevExpress.Utils;
 global using DevExpress.ExpressApp.Model.NodeGenerators;
+global using DevExpress.ExpressApp.Win.SystemModule;
 
 global using ClinicManager.Db;
 global using ClinicManager.Controllers;
