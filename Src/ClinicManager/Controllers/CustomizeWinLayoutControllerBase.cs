@@ -46,9 +46,11 @@ public abstract class CustomizeWinLayoutControllerBase<T> : ObjectViewController
 
     protected static bool IsProperty(IModelLayoutItem layoutItem, string propertyName)
 {
-    return (layoutItem.ViewItem is IModelMemberViewItem memberItem && memberItem.PropertyName == propertyName)
+    return (layoutItem is IModelLayoutViewItem layoutViewItem &&
+            layoutViewItem.ViewItem is IModelMemberViewItem memberItem &&
+            memberItem.PropertyName == propertyName)
            || layoutItem.Id == propertyName;
-    }
+}
     
     protected virtual void CustomizeLayoutGroup(IModelWinLayoutGroup layoutGroup)
     {
