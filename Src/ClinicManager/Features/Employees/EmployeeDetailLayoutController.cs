@@ -7,9 +7,8 @@ public class EmployeeDetailLayoutController : CustomizeWinLayoutControllerBase<E
     {
         base.CustomizeLayoutItem(layoutItem);
 
-        if (layoutItem is IModelLayoutItem baseItem &&
-            (baseItem.PropertyName == nameof(Employee.FirstName) || baseItem.Id == nameof(Employee.FirstName)))
-        {
+        if (IsProperty(layoutItem, nameof(Employee.FirstName)))
+{
             layoutItem.CaptionLocation = Locations.Top;
         }
     }
