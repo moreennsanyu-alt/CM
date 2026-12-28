@@ -59,4 +59,9 @@ public sealed partial class ClinicManagerModule : ModuleBase
             base.CustomizeTypesInfo(typesInfo);
             CalculatedPersistentAliasHelper.CustomizeTypesInfo(typesInfo);
         }
+
+        public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
+    base.AddGeneratorUpdaters(updaters);
+    updaters.Add(new ColumnLayoutUpdater());
+        }
 }
