@@ -14,9 +14,9 @@ public abstract class CustomizeWinLayoutControllerBase<T> : ObjectViewController
         }
     }
 
-    private void TraverseLayout(IModelViewLayout layoutNode)
+    private void TraverseLayout(IEnumerable<IModelNode> nodes)
     {
-        foreach (IModelNode node in layoutNode)
+        foreach (IModelNode node in nodes)
         {
             if (node is IModelWinLayoutItem winLayoutItem)
             {
@@ -40,7 +40,6 @@ public abstract class CustomizeWinLayoutControllerBase<T> : ObjectViewController
             }
         }
     }
-
     protected virtual void CustomizeLayoutGroup(IModelWinLayoutGroup layoutGroup)
     {
     }
