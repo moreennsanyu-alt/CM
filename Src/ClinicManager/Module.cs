@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 ﻿using System.ComponentModel;
+using System.Text.RegularExpressions;
+using System.Configuration;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.DC;
 using DevExpress.Persistent.Base;
@@ -53,7 +55,8 @@ public sealed partial class ClinicManagerModule : ModuleBase
         public override void Setup(XafApplication application) 
         {
             base.Setup(application);
-            // Manage various aspects of the application UI and behavior at the module level.
+            application.CreateCustomUserModelDifferenceStore +=
+            Application_CreateCustomUserModelDifferenceStore;
         }
    
         public override void CustomizeTypesInfo(ITypesInfo typesInfo) 
@@ -62,10 +65,12 @@ public sealed partial class ClinicManagerModule : ModuleBase
             CalculatedPersistentAliasHelper.CustomizeTypesInfo(typesInfo);
         }
 
-        private void OnCreateUserStore(
+        private void Application_CreateCustomUserModelDifferenceStore(
         object sender, CreateCustomModelDifferenceStoreEventArgs e)
     {
-        var models = t.application.Modules.SelectMany(m => m.EmbeddedModels().Select(tuple => tuple with { id = $"{m.Name},{tuple.id}" }))
+        var application = (XafApplication)sender;
+
+        var models = application.Modules.SelectMany(m => m.EmbeddedModels().Select(tuple => tuple with { id = $"{m.Name},{tuple.id}" }))
                             .Where(tuple => {
                                 var pattern = ConfigurationManager.AppSettings["EmbeddedModels"]??@"(\.MDO)|(\.RDO)";
                                 return !Regex.IsMatch(tuple.id, pattern, RegexOptions.Singleline);
