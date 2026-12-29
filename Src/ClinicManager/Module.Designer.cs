@@ -34,9 +34,8 @@ namespace ClinicManager {
            // RequiredModuleTypes.Add(typeof(LlamachantFrameworkModule));
        // RequiredModuleTypes.Add(typeof(LlamachantFrameworkAutoIncrementingIDModule));
         //RequiredModuleTypes.Add(typeof(LlamachantFrameworkUpdateScriptsModule));
-            RequiredModuleTypes.Add(
-    typeof(LlamachantFramework.Wizard.Win.LlamachantFrameworkWizardWinModule));
-            
+            RequiredModuleTypes.Add(typeof(LlamachantFramework.Wizard.Win.WizardWindowsFormsModule));
+             
         }
 
         #endregion
