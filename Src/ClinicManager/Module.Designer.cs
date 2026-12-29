@@ -1,3 +1,6 @@
+
+//using LlamachantFramework.Module;
+
 namespace ClinicManager {
     partial class ClinicManagerModule {
         /// <summary> 
@@ -27,6 +30,13 @@ namespace ClinicManager {
             // PermissionPolicyExampleModule
             // 
             this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.SystemModule.SystemModule));
+
+           // RequiredModuleTypes.Add(typeof(LlamachantFrameworkModule));
+       // RequiredModuleTypes.Add(typeof(LlamachantFrameworkAutoIncrementingIDModule));
+        //RequiredModuleTypes.Add(typeof(LlamachantFrameworkUpdateScriptsModule));
+            RequiredModuleTypes.Add(
+    typeof(LlamachantFramework.Wizard.Win.LlamachantFrameworkWizardWinModule));
+            
         }
 
         #endregion
