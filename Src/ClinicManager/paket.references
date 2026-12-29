@@ -35,6 +35,16 @@ DevExpress.Win.Gauges
 DevExpress.Win.PdfViewer
 DevExpress.Win.SpellChecker
 
+LlamachantControllerManagement.Module
+LlamachantFramework.ConditionalAppearance.Module
+//LlamachantFramework.AutoIncrementingID.Module
+LlamachantFramework.Performance.Module
+LlamachantFramework.Wizard.Win
+LlamachantFramework.Module.Win
+LlamachantFramework.Module
+LlamachantFramework.Validation.Module
+LlamachantFramework.UpdateScripts.Module
+
 System.ValueTuple
 Microsoft.CSharp
 Enums.NET
