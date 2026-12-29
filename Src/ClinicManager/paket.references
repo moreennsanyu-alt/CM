@@ -45,6 +45,7 @@ LlamachantFramework.Module
 LlamachantFramework.Validation.Module
 LlamachantFramework.UpdateScripts.Module
 
+System.Configuration.ConfigurationManager
 System.ValueTuple
 Microsoft.CSharp
 Enums.NET
