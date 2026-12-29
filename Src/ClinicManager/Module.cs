@@ -18,7 +18,7 @@ using DevExpress.ExpressApp.Xpo;
 using System.Reflection;
 using DevExpress.ExpressApp.Security.Strategy;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
-using ClinicManager.Model.Layout;
+//using ClinicManager.Model.Layout;
 
 
 namespace ClinicManager;
@@ -64,6 +64,6 @@ public sealed partial class ClinicManagerModule : ModuleBase
 
         public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
     base.AddGeneratorUpdaters(updaters);
-    updaters.Add(new ColumnLayoutUpdater());
+   // updaters.Add(new ColumnLayoutUpdater());
         }
 }
