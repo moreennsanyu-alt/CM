@@ -20,4 +20,7 @@ namespace ClinicManager.Services.Internal;
             using var stream = assembly.GetManifestResourceStream(assembly.GetManifestResourceNames().First(nameMatch));
             return stream.Bytes();
         }
-    }
+        
+        public static string PublicKeyToken(this System.Reflection.AssemblyName assemblyName) => string.Join("", assemblyName.GetPublicKeyToken().Select(b => b.ToString("x2")));
+        }
+    
