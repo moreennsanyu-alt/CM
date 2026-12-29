@@ -62,6 +62,24 @@ public sealed partial class ClinicManagerModule : ModuleBase
             CalculatedPersistentAliasHelper.CustomizeTypesInfo(typesInfo);
         }
 
+        private void OnCreateUserStore(
+        object sender, CreateCustomModelDifferenceStoreEventArgs e)
+    {
+        var models = t.application.Modules.SelectMany(m => m.EmbeddedModels().Select(tuple => tuple with { id = $"{m.Name},{tuple.id}" }))
+                            .Where(tuple => {
+                                var pattern = ConfigurationManager.AppSettings["EmbeddedModels"]??@"(\.MDO)|(\.RDO)";
+                                return !Regex.IsMatch(tuple.id, pattern, RegexOptions.Singleline);
+                            })
+                            .ToArray();
+                        foreach (var model in models){
+                            t.e.AddExtraDiffStore(model.id, new StringModelStore(model.model));
+                        }
+
+                        if (models.Any()){
+                            t.e.AddExtraDiffStore("After Setup", new ModelStoreBase.EmptyModelStore());
+                        }
+        }
+
         public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
     base.AddGeneratorUpdaters(updaters);
    // updaters.Add(new ColumnLayoutUpdater());
