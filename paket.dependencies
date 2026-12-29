@@ -54,6 +54,23 @@ nuget DevExpress.Win.PdfViewer 24.2.15
 nuget DevExpress.Win.Reporting 24.2.15
 nuget DevExpress.Win.SpellChecker 24.2.15
 
+nuget LlamachantControllerManagement.Module 24.2.15.1
+nuget LlamachantFramework.ConditionalAppearance.Module 24.2.15.1
+nuget LlamachantFramework.AutoIncrementingID.Module 24.2.15.1
+nuget LlamachantFramework.Performance.Module 24.2.15.1
+nuget LlamachantFramework.Workflow.Service 24.2.15.1
+nuget LlamachantFramework.Wizard.Win 24.2.15.1
+nuget LlamachantFramework.Module.Win 24.2.15.1
+nuget LlamachantFramework.Module 24.2.15.1
+nuget LlamachantFramework.Validation.Module 24.2.15.1
+nuget LlamachantFramework.UpdateScripts.Module 24.2.15.1
+nuget LlamachantFramework.Workflow.XPO 24.2.15.1
+nuget LlamachantFramework.Workflow 24.2.15.1
+
+
+
+
+
 // System.*
 nuget System.CodeDom 9.0.23
 nuget System.Collections.Concurrent 4.3.0
