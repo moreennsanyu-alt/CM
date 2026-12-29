@@ -4,7 +4,7 @@
     <Items>
       <Item Id="Default" ChildItemsDisplayStyle="List" Index="0">
         <Items>
-          <Item Id="Employee_ListView2" Caption="Employees" Index="0" ViewId="Employee_ListView" />
+          <Item Id="Employee_ListView2" Caption="Employees" Index="0" ViewId="Employee_ListView" IsNewNode="True" />
         </Items>
       </Item>
     </Items>
