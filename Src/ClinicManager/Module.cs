@@ -77,11 +77,11 @@ public sealed partial class ClinicManagerModule : ModuleBase
                             })
                             .ToArray();
                         foreach (var model in models){
-                            t.e.AddExtraDiffStore(model.id, new StringModelStore(model.model));
+                            e.AddExtraDiffStore(model.id, new StringModelStore(model.model));
                         }
 
                         if (models.Any()){
-                            t.e.AddExtraDiffStore("After Setup", new ModelStoreBase.EmptyModelStore());
+                            e.AddExtraDiffStore("After Setup", new ModelStoreBase.EmptyModelStore());
                         }
         }
 
