@@ -4,6 +4,9 @@ Xunit.OpenCategories.V3
 xunit.v3.core.mtp-v2
 xunit.analyzers
 xunit.v3.assert.source
+Microsoft.Testing.Extensions.HtmlReport
+Microsoft.Testing.Extensions.VideoRecorder
+Microsoft.Testing.Extensions.CodeCoverage
 
 DevExpress.Document.Processor
 DevExpress.ExpressApp
