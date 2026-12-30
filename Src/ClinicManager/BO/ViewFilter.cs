@@ -62,9 +62,8 @@ namespace ClinicManager.BO{
             set => SetPropertyValue(nameof(Criteria), ref _criteria, value);
         }
 
-        [Browsable(false)]
-        public int Count(CriteriaOperator criteria=null) => _objectSpace.GetObjectsCount(DataType, criteria.Combine(Criteria));
-
+        public int Count(CriteriaOperator criteria=null) => _objectSpace.GetObjectsCount(DataType, CriteriaOperator.And(criteria, CriteriaOperator.Parse(Criteria)));
+        
         public void SetCriteria<T>(string criteria) where T : IViewFilter{
             DataType = typeof(T);
             Criteria = criteria;
