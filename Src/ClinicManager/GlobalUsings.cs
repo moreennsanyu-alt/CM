@@ -15,3 +15,5 @@ global using ClinicManager.Controllers;
 global using ClinicManager.BO;
 global using ClinicManager.Services.Internal;
 global using ClinicManager.Attributes;
+global using ClinicManager.Attributes.Appearance;
+global using ClinicManager.Attributes.Validation;
