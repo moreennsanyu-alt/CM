@@ -7,7 +7,7 @@ global using DevExpress.ExpressApp.Win.SystemModule;
 global using DevExpress.ExpressApp.Model.Core;
 global using DevExpress.ExpressApp.Layout;
 global using DevExpress.ExpressApp.Model.NodeGenerators;
-
+global using AggregatedAttribute = DevExpress.Xpo.AggregatedAttribute;
 
 global using ClinicManager.Db;
 global using ClinicManager.Controllers;
