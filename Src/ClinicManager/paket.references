@@ -49,6 +49,7 @@ System.Configuration.ConfigurationManager
 System.ValueTuple
 Microsoft.CSharp
 Enums.NET
+aqua-core
 Fasterflect.Xpand
 Humanizer.Core
 Nerdbank.GitVersioning
