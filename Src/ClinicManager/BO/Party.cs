@@ -1,13 +1,14 @@
-using DevExpress.ExpressApp.DC;
 using DevExpress.Persistent.Base;
+using DevExpress.Persistent.BaseImpl;
 using DevExpress.Xpo;
 
 namespace ClinicManager.BO;
 
-[DomainComponent]
-[NonPersistentDc]
-public interface Party
+[NonPersistent]
+public abstract class Party : BaseObject
 {
+    protected Party(Session session) : base(session) { }
+
     [Delayed(true)]
     [Size(SizeAttribute.Unlimited)]
     [ImageEditor(
@@ -16,5 +17,9 @@ public interface Party
         ListViewImageEditorCustomHeight = 40,
         DetailViewImageEditorFixedWidth = 160,
         DetailViewImageEditorFixedHeight = 160)]
-    byte[] Photo { get; set; }
+    public byte[] Photo
+    {
+        get => GetDelayedPropertyValue<byte[]>(nameof(Photo));
+        set => SetDelayedPropertyValue(nameof(Photo), value);
+    }
 }
