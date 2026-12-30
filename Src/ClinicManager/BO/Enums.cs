@@ -1,6 +1,5 @@
 namespace ClinicManager.BO;
 
-public enum Gender { Female, Male, Other }
 public enum AppointmentStatus { Scheduled, CheckedIn, InConsultation, Completed, Cancelled, NoShow }
 public enum LabStatus { Ordered, SampleCollected, InProgress, Completed }
 public enum InvoiceStatus { Draft, Issued, PartlyPaid, Paid, Cancelled }
