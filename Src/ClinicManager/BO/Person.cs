@@ -5,7 +5,7 @@ using DevExpress.Persistent.Base;
 namespace ClinicManager.BO;
 
 [DomainComponent]
-[DefaultClassOptions]
+[NonPersistentDc
 public interface Person : Party
 {
     string Title { get; set; }
