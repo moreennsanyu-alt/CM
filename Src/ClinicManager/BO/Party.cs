@@ -6,7 +6,7 @@ namespace ClinicManager.BO;
 
 [DomainComponent]
 [NonPersistentDc]
-public interface IParty
+public interface Party
 {
     [Delayed(true)]
     [Size(SizeAttribute.Unlimited)]
