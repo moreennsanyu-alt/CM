@@ -8,7 +8,7 @@ using DevExpress.Xpo;
 namespace ClinicManager.BO
 {
     [DefaultClassOptions]
-    public class Employee : Person
+    public class Employee : EntityBase 
     {
         public Employee(Session s) : base(s) { }
 
