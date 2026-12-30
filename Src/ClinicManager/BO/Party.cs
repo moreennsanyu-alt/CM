@@ -1,20 +1,20 @@
-using System;
-using DevExpress.ExpressApp.Model;
+using DevExpress.ExpressApp.DC;
 using DevExpress.Persistent.Base;
-using DevExpress.Persistent.BaseImpl;
-using DevExpress.Persistent.Validation;
 using DevExpress.Xpo;
 
-namespace ClinicManager.BO
-{
-    public abstract class Party : BaseObject
-    {
-        protected Party(Session s) : base(s) { }
+namespace ClinicManager.BO;
 
-        byte[] photo;
-        [Size(SizeAttribute.Unlimited)]
-        [ImageEditor(ListViewImageEditorCustomHeight = 40, DetailViewImageEditorFixedHeight = 160)]
-        [DetailViewLayout(LayoutColumnPosition.Left, "Photo", LayoutGroupType.SimpleEditorsGroup, 0)]
-        public byte[] Photo { get => photo; set => SetPropertyValue(nameof(Photo), ref photo, value); }
-    }
+[DomainComponent]
+[NonPersistentDc]
+public interface IParty
+{
+    [Delayed(true)]
+    [Size(SizeAttribute.Unlimited)]
+    [ImageEditor(
+        ListViewImageEditorMode = ImageEditorMode.PictureEdit,
+        DetailViewImageEditorMode = ImageEditorMode.PictureEdit,
+        ListViewImageEditorCustomHeight = 40,
+        DetailViewImageEditorFixedWidth = 160,
+        DetailViewImageEditorFixedHeight = 160)]
+    byte[] Photo { get; set; }
 }
