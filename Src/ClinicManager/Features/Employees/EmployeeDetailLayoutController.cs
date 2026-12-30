@@ -7,9 +7,9 @@ public class EmployeeDetailLayoutController : CustomizeWinLayoutControllerBase<E
     {
         base.CustomizeLayoutItem(layoutItem);
 
-        if (IsProperty(layoutItem, nameof(Employee.FirstName)))
-{
-            layoutItem.CaptionLocation = Locations.Top;
-        }
+      //  if (IsProperty(layoutItem, nameof(Employee.FirstName)))
+//{
+         //   layoutItem.CaptionLocation = Locations.Top;
+    //}
     }
 }
