@@ -10,7 +10,7 @@ using DevExpress.Persistent.BaseImpl;
 using DevExpress.Persistent.Validation;
 using DevExpress.Xpo;
 using ClinicManager.Attributes.Appearance;
-using ClinicManager.Features.ViewFilter;
+using ClinicManager.Features.ViewFilters;
 using ClinicManager.Services.Internal;
 using EditorAliases = DevExpress.ExpressApp.Editors.EditorAliases;
 
