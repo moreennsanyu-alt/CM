@@ -6,6 +6,9 @@ SPECIFIC-VERSION: FALSE
 RESTRICTION: || (== net48) (== netstandard2.0)
 NUGET
   remote: https://api.nuget.org/v3/index.json
+    aqua-core (5.5.1)
+      System.Reflection.Emit (>= 4.7)
+      System.Text.Json (>= 10.0)
     Ardalis.GuardClauses (6.0)
     Argon (0.38.2)
       System.Buffers (>= 4.6.1) - restriction: == net48
