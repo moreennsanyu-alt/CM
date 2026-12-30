@@ -104,4 +104,137 @@
       </ActionContainer>
     </ActionToContainerMapping>
   </ActionDesign>
+    <NavigationItems StartupNavigationItem="Overview_Dashboard">
+    <Items>
+      <Item Id="Home" Caption="Home" ImageName="BO_Dashboard" Index="0" IsNewNode="True">
+        <Items>
+          <Item Id="Overview_Dashboard" ViewId="Overview_Dashboard" Caption="Overview" Index="0" IsNewNode="True" />
+          <Item Id="Management_Dashboard" ViewId="Management_Dashboard" Caption="Management" Index="1" IsNewNode="True" />
+          <Item Id="ClinicKpiNPO" ViewId="ClinicKpiNPO_ListView" Caption="Clinic Kpi" Index="2" IsNewNode="True" />
+          <Item Id="DoctorWorkloadNPO" ViewId="DoctorWorkloadNPO_ListView" Caption="Doctor Workload" Index="3" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="FrontDesk" Caption="Front Desk" ImageName="BO_Scheduler" Index="1" IsNewNode="True">
+        <Items>
+          <Item Id="Reception_Dashboard" ViewId="Reception_Dashboard" Caption="Reception" Index="0" IsNewNode="True" />
+          <Item Id="Appointment_ListView_Today" ViewId="Appointment_ListView_Today" Caption="Today's Appointments" Index="1" IsNewNode="True" />
+          <Item Id="Appointment" ViewId="Appointment_ListView" Caption="Appointment" Index="2" IsNewNode="True" />
+          <Item Id="VisitTracking_Dashboard" ViewId="VisitTracking_Dashboard" Caption="Visit Tracking" Index="3" IsNewNode="True" />
+          <Item Id="Visit" ViewId="Visit_ListView" Caption="Visit" Index="4" IsNewNode="True" />
+          <Item Id="PatientVisitSummaryNPO" ViewId="PatientVisitSummaryNPO_ListView" Caption="Patient Visit Summary" Index="5" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Patients" Caption="Patients" ImageName="BO_Contact" Index="2" IsNewNode="True">
+        <Items>
+          <Item Id="Patient" ViewId="Patient_ListView" Caption="Patient" Index="0" IsNewNode="True" />
+          <Item Id="Allergy" ViewId="Allergy_ListView" Caption="Allergy" Index="1" IsNewNode="True" />
+          <Item Id="PatientAccount" ViewId="PatientAccount_ListView" Caption="Patient Account" Index="2" IsNewNode="True" />
+          <Item Id="AccountBeneficiary" ViewId="AccountBeneficiary_ListView" Caption="Account Beneficiary" Index="3" IsNewNode="True" />
+          <Item Id="InsuranceProvider" ViewId="InsuranceProvider_ListView" Caption="Insurance Provider" Index="4" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Clinical" Caption="Clinical" ImageName="BO_Note" Index="3" IsNewNode="True">
+        <Items>
+          <Item Id="DoctorWorkspace_Dashboard" ViewId="DoctorWorkspace_Dashboard" Caption="Doctor Workspace" Index="0" IsNewNode="True" />
+          <Item Id="Consultation" ViewId="Consultation_ListView" Caption="Consultation" Index="1" IsNewNode="True" />
+          <Item Id="Prescription" ViewId="Prescription_ListView" Caption="Prescription" Index="2" IsNewNode="True" />
+          <Item Id="TreatmentPlan" ViewId="TreatmentPlan_ListView" Caption="Treatment Plan" Index="3" IsNewNode="True" />
+          <Item Id="TreatmentSession" ViewId="TreatmentSession_ListView" Caption="Treatment Session" Index="4" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Laboratory" Caption="Laboratory" ImageName="BO_Report" Index="4" IsNewNode="True">
+        <Items>
+          <Item Id="Laboratory_Dashboard" ViewId="Laboratory_Dashboard" Caption="Laboratory" Index="0" IsNewNode="True" />
+          <Item Id="LabOrder" ViewId="LabOrder_ListView" Caption="Lab Order" Index="1" IsNewNode="True" />
+          <Item Id="LabTest" ViewId="LabTest_ListView" Caption="Lab Test" Index="2" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Pharmacy" Caption="Pharmacy" ImageName="BO_Product" Index="5" IsNewNode="True">
+        <Items>
+          <Item Id="Pharmacy_Dashboard" ViewId="Pharmacy_Dashboard" Caption="Pharmacy" Index="0" IsNewNode="True" />
+          <Item Id="Drug" ViewId="Drug_ListView" Caption="Drug" Index="1" IsNewNode="True" />
+          <Item Id="StockBatch" ViewId="StockBatch_ListView" Caption="Stock Batch" Index="2" IsNewNode="True" />
+          <Item Id="StockTransaction" ViewId="StockTransaction_ListView" Caption="Stock Transaction" Index="3" IsNewNode="True" />
+          <Item Id="InventoryItem" ViewId="InventoryItem_ListView" Caption="Inventory Item" Index="4" IsNewNode="True" />
+          <Item Id="Supplier" ViewId="Supplier_ListView" Caption="Supplier" Index="5" IsNewNode="True" />
+          <Item Id="StockAlertNPO" ViewId="StockAlertNPO_ListView" Caption="Stock Alert" Index="6" IsNewNode="True" />
+          <Item Id="ExpiringDrugNPO" ViewId="ExpiringDrugNPO_ListView" Caption="Expiring Drug" Index="7" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Billing" Caption="Billing" ImageName="BO_Invoice" Index="6" IsNewNode="True">
+        <Items>
+          <Item Id="Billing_Dashboard" ViewId="Billing_Dashboard" Caption="Billing" Index="0" IsNewNode="True" />
+          <Item Id="Invoice_ListView_Unpaid" ViewId="Invoice_ListView_Unpaid" Caption="Unpaid Invoices" Index="1" IsNewNode="True" />
+          <Item Id="Invoice" ViewId="Invoice_ListView" Caption="Invoice" Index="2" IsNewNode="True" />
+          <Item Id="Payment" ViewId="Payment_ListView" Caption="Payment" Index="3" IsNewNode="True" />
+          <Item Id="AccountTransaction" ViewId="AccountTransaction_ListView" Caption="Account Transaction" Index="4" IsNewNode="True" />
+          <Item Id="AccountStatementNPO" ViewId="AccountStatementNPO_ListView" Caption="Account Statement" Index="5" IsNewNode="True" />
+          <Item Id="OutstandingBalanceNPO" ViewId="OutstandingBalanceNPO_ListView" Caption="Outstanding Balance" Index="6" IsNewNode="True" />
+          <Item Id="DailyRevenueNPO" ViewId="DailyRevenueNPO_ListView" Caption="Daily Revenue" Index="7" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Administration" Caption="Administration" ImageName="BO_Department" Index="7" IsNewNode="True">
+        <Items>
+          <Item Id="Administration_Dashboard" ViewId="Administration_Dashboard" Caption="Administration" Index="0" IsNewNode="True" />
+          <Item Id="Doctor" ViewId="Doctor_ListView" Caption="Doctor" Index="1" IsNewNode="True" />
+          <Item Id="Department" ViewId="Department_ListView" Caption="Department" Index="2" IsNewNode="True" />
+          <Item Id="Room" ViewId="Room_ListView" Caption="Room" Index="3" IsNewNode="True" />
+          <Item Id="DrugCategory" ViewId="DrugCategory_ListView" Caption="Drug Category" Index="4" IsNewNode="True" />
+          <Item Id="InventoryType" ViewId="InventoryType_ListView" Caption="Inventory Type" Index="5" IsNewNode="True" />
+          <Item Id="TreatmentType" ViewId="TreatmentType_ListView" Caption="Treatment Type" Index="6" IsNewNode="True" />
+          <Item Id="PermissionPolicyUser" ViewId="PermissionPolicyUser_ListView" Caption="User" Index="7" IsNewNode="True" />
+          <Item Id="PermissionPolicyRole" ViewId="PermissionPolicyRole_ListView" Caption="Role" Index="8" IsNewNode="True" />
+        </Items>
+      </Item>
+    </Items>
+  </NavigationItems>
+  <Views>
+    <DashboardView Id="Overview_Dashboard" Caption="Overview" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Today's clinic activity at a glance." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Management_Dashboard" Caption="Management" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Performance, revenue and workload." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Reception_Dashboard" Caption="Reception" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Check in patients and manage the queue." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="VisitTracking_Dashboard" Caption="Visit Tracking" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Who visited the clinic and why." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="DoctorWorkspace_Dashboard" Caption="Doctor Workspace" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Consultations, prescriptions and treatment." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Laboratory_Dashboard" Caption="Laboratory" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Pending orders and results." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Pharmacy_Dashboard" Caption="Pharmacy" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Dispensing, stock levels and expiry." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Billing_Dashboard" Caption="Billing" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Invoices, payments and patient accounts." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <DashboardView Id="Administration_Dashboard" Caption="Administration" IsNewNode="True">
+      <Items>
+        <StaticText Id="Description" Text="Staff, facilities and lookup setup." IsNewNode="True" />
+      </Items>
+    </DashboardView>
+    <ListView Id="Appointment_ListView_Today" ClassName="ClinicManager.BO.Appointment" Criteria="IsOutlookIntervalToday([StartsOn])" IsNewNode="True" />
+    <ListView Id="Invoice_ListView_Unpaid" ClassName="ClinicManager.BO.Invoice" Criteria="[Status] = ##Enum#ClinicManager.BO.InvoiceStatus,Issued# Or [Status] = ##Enum#ClinicManager.BO.InvoiceStatus,PartlyPaid#" IsNewNode="True" />
+  </Views>
 </Application>
