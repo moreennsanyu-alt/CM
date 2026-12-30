@@ -8,6 +8,10 @@ global using DevExpress.ExpressApp.Model.Core;
 global using DevExpress.ExpressApp.Layout;
 global using DevExpress.ExpressApp.Model.NodeGenerators;
 global using AggregatedAttribute = DevExpress.Xpo.AggregatedAttribute;
+global using View = DevExpress.ExpressApp.View;
+global using ListView = DevExpress.ExpressApp.ListView;
+
+
 
 global using ClinicManager.Db;
 global using ClinicManager.Utils;
