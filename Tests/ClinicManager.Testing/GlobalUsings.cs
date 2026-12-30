@@ -1,0 +1,10 @@
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using DevExpress.ExpressApp;
+global using DevExpress.ExpressApp.DC;
+global using DevExpress.ExpressApp.Editors;
+global using DevExpress.ExpressApp.Layout;
+global using DevExpress.ExpressApp.Model;
+global using DevExpress.ExpressApp.Xpo;
+global using Xunit;
