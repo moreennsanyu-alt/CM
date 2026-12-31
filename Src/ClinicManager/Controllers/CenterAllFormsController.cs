@@ -23,10 +23,6 @@ namespace ClinicManager.Controllers {
         private void Window_TemplateChanged(object sender, EventArgs e) => Attach();
 
         private void Attach() {
-            if (Window is WinWindow winWindow && winWindow.FormStateModelSynchronizer != null) {
-                winWindow.FormStateModelSynchronizer.Enabled = false;
-            }
-
             if (Window.Template is Form form) {
                 form.Shown -= Form_Shown;
                 form.Shown += Form_Shown;
