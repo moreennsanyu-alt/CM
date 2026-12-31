@@ -1,5 +1,7 @@
 
 //using LlamachantFramework.Module;
+using DevExpress.ExpressApp.ReportsV2;
+using DevExpress.ExpressApp.ReportsV2.Win;
 
 namespace ClinicManager {
     partial class ClinicManagerModule {
@@ -30,7 +32,21 @@ namespace ClinicManager {
             // PermissionPolicyExampleModule
             // 
             this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.SystemModule.SystemModule));
-
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Security.SecurityModule));
+		//RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Objects.BusinessClassLibraryCustomizationModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Chart.ChartModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.ConditionalAppearance.ConditionalAppearanceModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Dashboards.DashboardsModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Notifications.NotificationsModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Office.OfficeModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.PivotChart.PivotChartModuleBase));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.PivotGrid.PivotGridModule));
+		RequiredModuleTypes.Add(typeof(ReportsModuleV2));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Scheduler.SchedulerModuleBase));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.TreeListEditors.TreeListEditorsModuleBase));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Validation.ValidationModule));
+		RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.ViewVariantsModule.ViewVariantsModule));
+            
            // RequiredModuleTypes.Add(typeof(LlamachantFrameworkModule));
        // RequiredModuleTypes.Add(typeof(LlamachantFrameworkAutoIncrementingIDModule));
         //RequiredModuleTypes.Add(typeof(LlamachantFrameworkUpdateScriptsModule));
