@@ -58,7 +58,7 @@ public sealed partial class ClinicManagerModule : ModuleBase
         public override IEnumerable<ModuleUpdater> GetModuleUpdaters(IObjectSpace objectSpace, Version versionFromDB) {
 	    yield return new PredefinedReportsUpdater(Application, objectSpace, versionFromDB)
 		    .AddOrderReports().AddCustomerReports().AddProductReports();
-	    yield return new DatabaseUpdate.Updater(objectSpace, versionFromDB);
+	    yield return new Db.Updater(objectSpace, versionFromDB);
 	    
         
     }
