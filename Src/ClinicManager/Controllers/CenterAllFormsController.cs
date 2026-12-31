@@ -2,10 +2,13 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using DevExpress.ExpressApp;
-using DevExpress.ExpressApp.Win;
 
 namespace ClinicManager.Controllers {
     public class CenterAllFormsController : WindowController {
+        public CenterAllFormsController() {
+            TargetWindowType = WindowType.Any;
+        }
+
         protected override void OnActivated() {
             base.OnActivated();
             Window.TemplateChanged += Window_TemplateChanged;
@@ -24,6 +27,7 @@ namespace ClinicManager.Controllers {
 
         private void Attach() {
             if (Window.Template is Form form) {
+                form.StartPosition = FormStartPosition.Manual;
                 form.Shown -= Form_Shown;
                 form.Shown += Form_Shown;
             }
@@ -31,13 +35,19 @@ namespace ClinicManager.Controllers {
 
         private static void Form_Shown(object sender, EventArgs e) {
             var form = (Form)sender;
-            if (form.WindowState != FormWindowState.Normal || form.MdiParent != null) return;
+            if (form.IsDisposed) return;
 
-            var area = Screen.FromControl(form).WorkingArea;
-            form.StartPosition = FormStartPosition.Manual;
-            form.Location = new Point(
-                area.Left + Math.Max(0, (area.Width - form.Width) / 2),
-                area.Top + Math.Max(0, (area.Height - form.Height) / 2));
+            form.BeginInvoke(new Action(() => {
+                if (form.IsDisposed || form.WindowState != FormWindowState.Normal) {
+                    return;
+                }
+
+                var area = Screen.FromControl(form).WorkingArea;
+                form.Location = new Point(
+                    area.Left + Math.Max(0, (area.Width - form.Width) / 2),
+                    area.Top + Math.Max(0, (area.Height - form.Height) / 2)
+                );
+            }));
         }
     }
 }
