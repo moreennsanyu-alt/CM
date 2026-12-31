@@ -7,9 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+        <EmbeddedResource Include="**\*.png" />
         <EmbeddedResource Include="**\*.svg" />
         <EmbeddedResource Include="**\*.xafml" />
         <EmbeddedResource Remove="bin\**" />
   </ItemGroup>
+  
   <Import Project="..\..\.paket\Paket.Restore.targets" />
 </Project>
