@@ -25,7 +25,7 @@ using DevExpress.ExpressApp.ReportsV2;
 using ClinicManager.Controllers;
 using ClinicManager.Features.CloneView;
 using ClinicManager.Features.MasterDetail;
-using ClinicManager.Features.ViewFilter;
+using ClinicManager.Features.ViewFilters;
 using ClinicManager.ModelUpdaters;
 using ClinicManager.Services.Internal;
 using ClinicManager.BO;
