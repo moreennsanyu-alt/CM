@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Application>
-  <NavigationItems NavigationStyle="Accordion" />
-  <Options Skin="WXI"  ShowTabImage="True" UIType="TabbedMDI" FormStyle="Ribbon">
-    <LayoutManagerOptions EnableLayoutGroupImages="True" GroupStyle="Title" ItemToBorderHorizontalDistance="12" ItemToItemHorizontalDistance="24" />
+  <NavigationItems NavigationStyle="NavBar" RootGroupsStyle="OutlookAnimated" />
+  <Options Skin="Office 2019 Colorful" ShowTabImage="True" UIType="SingleWindowSDI" FormStyle="Ribbon">
+     <LayoutManagerOptions EnableLayoutGroupImages="True" GroupStyle="Title" ItemToBorderHorizontalDistance="12" ItemToItemHorizontalDistance="24" />
   </Options>
   <ActionDesign>
     <Actions>
