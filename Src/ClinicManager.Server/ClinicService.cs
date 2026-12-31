@@ -168,7 +168,7 @@ _ready.Set();                // server is now listening
         private void OpenHost(string connectionString)
         {
             Func<IDataServerSecurity> security = () => new SecurityStrategyComplex(
-                typeof(PermissionPolicyUser),
+                typeof(ApplicationUser),
                 typeof(PermissionPolicyRole),
                 new AuthenticationStandard())
             {
