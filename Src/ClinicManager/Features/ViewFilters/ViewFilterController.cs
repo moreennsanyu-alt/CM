@@ -82,7 +82,7 @@ namespace ClinicManager.Features.ViewFilters{
         
         protected override void OnActivated(){
             base.OnActivated();
-            var active = Frame is NestedFrame && Frame.View.IsRoot && (Frame.View is ListView || Frame.View is DetailView && View.ObjectTypeInfo.Type == typeof(Quote));
+            var active = Frame is NestedFrame && Frame.View.IsRoot && (Frame.View is ListView || Frame.View is DetailView && View.ObjectTypeInfo.Type == typeof(Doctor));
             FilterAction.Active[nameof(ViewFilterController)] = active;
             if(!active)
                 return;
