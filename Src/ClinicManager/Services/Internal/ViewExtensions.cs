@@ -6,7 +6,7 @@ using DevExpress.ExpressApp.Editors;
 using DevExpress.ExpressApp.Layout;
 using DevExpress.ExpressApp.Model;
 using DevExpress.ExpressApp.Templates;
-using OutlookInspired.Module.Features.MasterDetail;
+using ClinicManager.Features.MasterDetail;
 
 namespace OutlookInspired.Module.Services.Internal{
     internal static class ViewExtensions{
