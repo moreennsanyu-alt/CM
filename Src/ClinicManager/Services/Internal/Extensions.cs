@@ -94,19 +94,18 @@ namespace ClinicManager.Services.Internal{
         public static string ImageName(this Enum @enum) 
             => ImageLoader.Instance.GetEnumValueImageName(@enum);
         
-        public static async Task SaveToFileAsync(this Stream stream, string filePath,bool append=false) {
-            var directory = Path.GetDirectoryName(filePath) + "";
-            if (!Directory.Exists(directory)) {
-                Directory.CreateDirectory(directory);
-            }
+        public static async Task SaveToFileAsync(this Stream stream, string filePath, bool append = false) {
+    var directory = Path.GetDirectoryName(filePath);
+    if (!string.IsNullOrEmpty(directory)) {
+        Directory.CreateDirectory(directory);
+    }
 
-            await using var fileStream = File.OpenWrite(filePath);
-            if (!append){
-                fileStream.SetLength(0);    
-            }
-            
-            await stream.CopyToAsync(fileStream);
-        }
+    var mode = append ? FileMode.Append : FileMode.Create;
+    using (var fileStream = new FileStream(filePath, mode, FileAccess.Write,
+               FileShare.None, 4096, useAsync: true)) {
+        await stream.CopyToAsync(fileStream);
+    }
+}
         
         public static string FirstCharacterToLower(this string str) =>
             string.IsNullOrEmpty(str) || char.IsLower(str, 0) ? str : char.ToLowerInvariant(str[0]) + str.Substring(1);
