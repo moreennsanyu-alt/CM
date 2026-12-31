@@ -10,7 +10,7 @@ using DevExpress.Persistent.Base;
 using DevExpress.Utils.Serializing.Helpers;
 using ClinicManager.Services.Internal;
 
-namespace ClinicManager.Features.MasterDetail{
+namespace ClinicManagerModule.Features.MasterDetail{
     public interface IModelDashboardViewMasterDetail{
         [Category(ClinicManager.ModelCategory)]
         bool MasterDetail{ get; set; }
