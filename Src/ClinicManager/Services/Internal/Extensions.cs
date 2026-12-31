@@ -7,7 +7,6 @@ using Aqua.EnumerableExtensions;
 using DevExpress.Data.Filtering;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.DC;
-using DevExpress.ExpressApp.MultiTenancy;
 using DevExpress.ExpressApp.Utils;
 using DevExpress.Persistent.Base.General;
 using DevExpress.Utils;
