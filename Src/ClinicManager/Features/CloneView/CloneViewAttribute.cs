@@ -1,4 +1,4 @@
-﻿namespace OutlookInspired.Module.Features.CloneView{
+﻿namespace ClinicManager.Features.CloneView{
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
     public class CloneViewAttribute : Attribute{
         public CloneViewAttribute(CloneViewType viewType, string viewId){
