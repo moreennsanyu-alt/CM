@@ -25,6 +25,20 @@ public class ApplicationUser : PermissionPolicyUser, ISecurityUserWithLoginInfo,
         get { return GetCollection<ApplicationUserLoginInfo>(nameof(LoginInfo)); }
     }
 
+    private Employee employee;
+
+public Employee Employee {
+    get => employee;
+    set {
+        if (employee == value) return;
+        var previous = employee;
+        employee = value;
+        if (IsLoading) return;
+        if (previous != null && previous.User == this) previous.User = null;
+        if (employee != null) employee.User = this;
+        OnChanged(nameof(Employee));
+    }
+}
     IEnumerable<ISecurityUserLoginInfo> IOAuthSecurityUser.UserLogins => LoginInfo.OfType<ISecurityUserLoginInfo>();
 
     ISecurityUserLoginInfo ISecurityUserWithLoginInfo.CreateUserLoginInfo(string loginProviderName, string providerUserKey) {
