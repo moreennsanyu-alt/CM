@@ -18,13 +18,13 @@ namespace ClinicManager.Services.Internal{
         public const string ThankYouNote="Thank You Note";
         public const string WelcomeToDevAV="Welcome to DevAV";
         public const string MonthAward="Month Award";
-        public static byte[] MailMergeInvoice(this Order order) 
-            => order.ObjectSpace.MailMergeData("Order").Template.CreateDocumentServer(order).MailMergeInvoice(order);
+       // public static byte[] MailMergeInvoice(this Order order) 
+         //   => order.ObjectSpace.MailMergeData("Order").Template.CreateDocumentServer(order).MailMergeInvoice(order);
 
-        static byte[] MailMergeInvoice(this IRichEditDocumentServer richEditDocumentServer,Order order){
-            richEditDocumentServer.CalculateDocumentVariable += (_, e) => e.CalculateDocumentVariable(order, richEditDocumentServer);
-            return richEditDocumentServer.MailMerge(order);
-        }
+        //static byte[] MailMergeInvoice(this IRichEditDocumentServer richEditDocumentServer,Order order){
+         //   richEditDocumentServer.CalculateDocumentVariable += (_, e) => e.CalculateDocumentVariable(order, richEditDocumentServer);
+        //    return richEditDocumentServer.MailMerge(order);
+      //  }
         public static void ApplyMailMergeProtection(this SingleChoiceAction action, Func<ChoiceActionItem,bool> match) 
             => action.Items.SelectManyRecursive(item => item.Items)
                 .WhereNotDefault(item => item.Data).Where(match)
