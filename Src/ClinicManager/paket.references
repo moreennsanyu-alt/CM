@@ -16,8 +16,8 @@ DevExpress.ExpressApp.PivotChart
 DevExpress.ExpressApp.PivotChart.Win
 DevExpress.ExpressApp.PivotGrid
 DevExpress.ExpressApp.PivotGrid.Win
-//DevExpress.ExpressApp.ReportsV2
-//DevExpress.ExpressApp.ReportsV2.Win
+DevExpress.ExpressApp.ReportsV2
+DevExpress.ExpressApp.ReportsV2.Win
 DevExpress.ExpressApp.Scheduler
 DevExpress.ExpressApp.Scheduler.Win
 DevExpress.ExpressApp.Security.Xpo
