@@ -107,7 +107,7 @@ public sealed partial class ClinicManagerModule : ModuleBase
 
         public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
 	    base.AddGeneratorUpdaters(updaters);
-	    updaters.Add(new CloneViewUpdater(),  new DataAccessModeUpdater(),new NavigationItemsModelUpdater(),new DashboardViewsModelUpdater());
+	    updaters.Add(new CloneViewUpdater(),  new DataAccessModeUpdater(),new DashboardViewsModelUpdater());
     }
 
     private void nonPersistentObjectSpace_ObjectByKeyGetting(object sender, ObjectByKeyGettingEventArgs e) {
