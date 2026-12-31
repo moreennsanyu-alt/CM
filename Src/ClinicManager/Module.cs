@@ -28,7 +28,7 @@ namespace ClinicManager;
 public sealed partial class ClinicManagerModule : ModuleBase 
 {
         public const string AppName = "ClinicManager";
-        
+        public const string ModelCategory = "ClinicManager";
         static ClinicManagerModule()
         {
             ModelDetailViewLayoutNodesGenerator.EditorsMaxCountForLayoutInFlow = 2;
