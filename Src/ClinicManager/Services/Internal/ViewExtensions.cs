@@ -8,7 +8,7 @@ using DevExpress.ExpressApp.Model;
 using DevExpress.ExpressApp.Templates;
 using ClinicManager.Features.MasterDetail;
 
-namespace OutlookInspired.Module.Services.Internal{
+namespace ClinicManager.Services.Internal{
     internal static class ViewExtensions{
         public static void SetNonTrackedMemberValue<T,T2>(this CompositeView view, Expression<Func<T, T2>> expression,Func<T,T2> valueSelector){
             if (view.CurrentObject==null)return;
