@@ -51,7 +51,7 @@ public sealed partial class ClinicManagerModule : ModuleBase
         protected override IEnumerable<Type> GetDeclaredExportedTypes() 
         {
             List<Type> result = new List<Type>(base.GetDeclaredExportedTypes());
-            result.AddRange(new Type[] { typeof(PermissionPolicyUser), typeof(PermissionPolicyRole) });
+            result.AddRange(new Type[] { typeof(ApplicationUser), typeof(PermissionPolicyRole) });
             return result;
         }
     
