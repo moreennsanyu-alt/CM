@@ -110,8 +110,8 @@ namespace ClinicManager.Services.Internal{
         public static string FirstCharacterToLower(this string str) =>
             string.IsNullOrEmpty(str) || char.IsLower(str, 0) ? str : char.ToLowerInvariant(str[0]) + str.Substring(1);
         
-        public static Stream GetManifestResourceStream(this Assembly assembly, Func<string, bool> nameMatch)
-            => assembly.GetManifestResourceStream(assembly.GetManifestResourceNames().First(nameMatch));
+      //  public static Stream GetManifestResourceStream(this Assembly assembly, Func<string, bool> nameMatch)
+       //     => assembly.GetManifestResourceStream(assembly.GetManifestResourceNames().First(nameMatch));
 
         public static byte[] Bytes(this string s, Encoding encoding = null) 
             => s == null ? Array.Empty<byte>() : (encoding ?? Encoding.UTF8).GetBytes(s);
