@@ -56,7 +56,7 @@ namespace ClinicManager.BO{
         private string _criteria;
         [CriteriaOptions(nameof(DataType))]
         [Size(SizeAttribute.Unlimited)]
-        [EditorAlias(EditorAliases.CriteriaPropertyEditor)]
+        [EditorAlias(DevExpress.ExpressApp.Editors.EditorAliases.CriteriaPropertyEditor)]
         public string Criteria{
             get => _criteria;
             set => SetPropertyValue(nameof(Criteria), ref _criteria, value);
