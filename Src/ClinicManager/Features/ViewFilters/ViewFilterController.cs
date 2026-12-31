@@ -64,13 +64,13 @@ namespace ClinicManager.Features.ViewFilters{
 
         private void OnObjectCreated(object sender, ObjectCreatedEventArgs e){
             ((NewObjectViewController)sender).ObjectCreated-=OnObjectCreated;
-            ((BusinessObjects.ViewFilter)e.CreatedObject).DataType = View.ObjectTypeInfo.Type;
+            ((ViewFilter)e.CreatedObject).DataType = View.ObjectTypeInfo.Type;
         }
         
         private void CreateViewFilterListView(ShowViewParameters showViewParameters){
             var listView = Application.CreateListView(typeof(ViewFilter), true);
             listView.Editor.NewObjectCreated += (_, args) => ((ViewFilter)((ObjectManipulatingEventArgs)args).Object).DataType = View.ObjectTypeInfo.Type;
-            listView.CollectionSource.SetCriteria<BusinessObjects.ViewFilter>(filter => filter.DataTypeName == View.ObjectTypeInfo.Type.FullName);
+            listView.CollectionSource.SetCriteria<ViewFilter>(filter => filter.DataTypeName == View.ObjectTypeInfo.Type.FullName);
             showViewParameters.TargetWindow=TargetWindow.NewModalWindow;
             showViewParameters.CreatedView=listView;
         }
@@ -90,7 +90,7 @@ namespace ClinicManager.Features.ViewFilters{
             AddFilterItems();
             if(View is DetailView detailView) {
                 detailView.CustomizeViewItemControl<ControlViewItem>(this, _ => {
-                    if(View.ObjectTypeInfo.Type == typeof(Quote)) {
+                    if(View.ObjectTypeInfo.Type == typeof(Doctor)) {
                         FilterAction.DoExecute(item => $"{item.Data}" == "This Month");
                     }
                 });
@@ -133,7 +133,7 @@ namespace ClinicManager.Features.ViewFilters{
             var allItem = new ChoiceActionItem($"All ({count})", "All");
             FilterAction.Items.Add(allItem);
 
-            var viewFilters = ObjectSpace.GetObjectsQuery<BusinessObjects.ViewFilter>().Where(filter => filter.DataTypeName == View.ObjectTypeInfo.Type.FullName).ToList();
+            var viewFilters = ObjectSpace.GetObjectsQuery<ViewFilter>().Where(filter => filter.DataTypeName == View.ObjectTypeInfo.Type.FullName).ToList();
             var choiceActionItems = viewFilters.Select(viewFilter => new ChoiceActionItem($"{viewFilter.Name} ({viewFilter.Count(criteria)})", viewFilter)).ToList();
             FilterAction.Items.AddRange(choiceActionItems);
 
