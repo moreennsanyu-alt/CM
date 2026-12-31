@@ -32,7 +32,8 @@ namespace ClinicManager.Services.Internal{
             var displayName = (string)action.SelectedItem.Data;
             var reportData = action.View().ObjectSpace.FindObject<ReportDataV2>(CriteriaOperator.FromLambda<ReportDataV2>(
                 data => data.DataTypeName == dataTypeName && data.DisplayName == displayName));
-            return ReportDataProvider.ReportsStorage.GetReportContainerHandle(reportData);
+            return DevExpress.ExpressApp.ReportsV2.ReportDataProvider.ReportsStorage
+    .GetReportContainerHandle(reportData);
         }
 
         private static SingleChoiceAction HandleReportParameter(this SingleChoiceAction action, string parameterName,
