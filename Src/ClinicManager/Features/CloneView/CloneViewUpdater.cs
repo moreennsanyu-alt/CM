@@ -1,9 +1,9 @@
 ﻿using DevExpress.ExpressApp.Model;
 using DevExpress.ExpressApp.Model.Core;
 using DevExpress.ExpressApp.Model.NodeGenerators;
-using OutlookInspired.Module.Services.Internal;
+using ClinicManager.Services.Internal;
 
-namespace OutlookInspired.Module.Features.CloneView;
+namespace ClinicManager.Features.CloneView;
 public class CloneViewUpdater : ModelNodesGeneratorUpdater<ModelViewsNodesGenerator> {
     public override void UpdateNode(ModelNode node) 
         => node.Application.BOModel.SelectMany(modelClass => modelClass.Attributes<CloneViewAttribute>()
