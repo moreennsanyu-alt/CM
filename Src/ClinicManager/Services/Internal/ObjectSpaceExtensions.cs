@@ -10,9 +10,8 @@ using Type = System.Type;
 
 namespace ClinicManager.Services.Internal{
     internal static class ObjectSpaceExtensions{
-        public static TUser CurrentUser<TUser>(this IObjectSpace objectSpace) where TUser:ISecurityUser 
-            => objectSpace.GetObjectByKey<TUser>(objectSpace.ServiceProvider.GetRequiredService<ISecurityStrategyBase>().UserId);
-
+        public static TUser CurrentUser<TUser>(this IObjectSpace objectSpace) where TUser : ISecurityUser
+    => objectSpace.GetObjectByKey<TUser>(SecuritySystem.CurrentUserId);
           
         public static T EnsureObject<T>(this IObjectSpace objectSpace,
             Expression<Func<T, bool>> criteriaExpression = null, Action<T> initialize = null, Action<T> update = null,
