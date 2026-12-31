@@ -24,6 +24,22 @@ namespace ClinicManager.BO
             HireDate = DateTime.Today;
         }
 
+        ApplicationUser user;
+
+public ApplicationUser User
+{
+    get => user;
+    set
+    {
+        if (user == value) return;
+        var previous = user;
+        user = value;
+        if (IsLoading) return;
+        if (previous != null && previous.Employee == this) previous.Employee = null;
+        if (user != null) user.Employee = this;
+        OnChanged(nameof(User));
+    }
+}
         [RuleRequiredField, RuleUniqueValue]
         [DetailViewLayout(LayoutColumnPosition.Right, "Employment", LayoutGroupType.SimpleEditorsGroup, 1)]
         public string EmployeeNo { get => employeeNo; set => SetPropertyValue(nameof(EmployeeNo), ref employeeNo, value); }
