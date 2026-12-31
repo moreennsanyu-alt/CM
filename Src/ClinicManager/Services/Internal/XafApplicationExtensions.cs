@@ -1,6 +1,6 @@
 ﻿using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Model;
-using ClinicManager.BusinessObjects;
+using ClinicManager.BO;
 
 namespace ClinicManager.Services.Internal{
     internal static class XafApplicationExtensions{
