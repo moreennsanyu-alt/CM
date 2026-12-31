@@ -6,7 +6,7 @@ namespace ClinicManager.Controllers{
 
     public interface IModelListViewSplitterRelativePosition{
         [Category(ClinicManagerModule.ModelCategory)]
-        int RelativePosition{ get; set; }
+        float RelativePosition{ get; set; }
     }
     public class SplitterPositionController:ViewController<ListView>,IModelExtender{
         protected override void OnActivated(){
