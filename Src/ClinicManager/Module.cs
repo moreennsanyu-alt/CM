@@ -20,7 +20,16 @@ using DevExpress.ExpressApp.Xpo;
 using System.Reflection;
 using DevExpress.ExpressApp.Security.Strategy;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
-//using ClinicManager.Model.Layout;
+using System.Runtime.CompilerServices;
+using DevExpress.ExpressApp.ReportsV2;
+using ClinicManager.Controllers;
+using ClinicManager.Features.CloneView;
+using ClinicManager.Features.MasterDetail;
+using ClinicManager.Features.ViewFilter;
+using ClinicManager.ModelUpdaters;
+using ClinicManager.Services.Internal;
+using ClinicManager.BO;
+
 
 
 namespace ClinicManager;
@@ -46,17 +55,28 @@ public sealed partial class ClinicManagerModule : ModuleBase
             return result;
         }
     
-        public override IEnumerable<ModuleUpdater> GetModuleUpdaters(IObjectSpace objectSpace, Version versionFromDB)
-        {
-            ModuleUpdater updater = new Db.Updater(objectSpace, versionFromDB);
-            return new ModuleUpdater[] { updater };
-        }
+        public override IEnumerable<ModuleUpdater> GetModuleUpdaters(IObjectSpace objectSpace, Version versionFromDB) {
+	    yield return new PredefinedReportsUpdater(Application, objectSpace, versionFromDB)
+		    .AddOrderReports().AddCustomerReports().AddProductReports();
+	    yield return new DatabaseUpdate.Updater(objectSpace, versionFromDB);
+	    
+        
+    }
     
         public override void Setup(XafApplication application) 
         {
             base.Setup(application);
             application.CreateCustomUserModelDifferenceStore +=
             Application_CreateCustomUserModelDifferenceStore;
+        application.ObjectSpaceCreated += Application_ObjectSpaceCreated;
+    }
+
+	private void Application_ObjectSpaceCreated(object sender, ObjectSpaceCreatedEventArgs e) {
+		if(e.ObjectSpace is NonPersistentObjectSpace nonPersistentObjectSpace) {
+            nonPersistentObjectSpace.ObjectByKeyGetting += nonPersistentObjectSpace_ObjectByKeyGetting;
+        }
+		if (e.ObjectSpace is not CompositeObjectSpace { Owner: not CompositeObjectSpace } compositeObjectSpace) return;
+		compositeObjectSpace.PopulateAdditionalObjectSpaces((XafApplication)sender);
         }
    
         public override void CustomizeTypesInfo(ITypesInfo typesInfo) 
@@ -86,7 +106,12 @@ public sealed partial class ClinicManagerModule : ModuleBase
         }
 
         public override void AddGeneratorUpdaters(ModelNodesGeneratorUpdaters updaters) {
-    base.AddGeneratorUpdaters(updaters);
-   // updaters.Add(new ColumnLayoutUpdater());
-        }
+	    base.AddGeneratorUpdaters(updaters);
+	    updaters.Add(new CloneViewUpdater(),  new DataAccessModeUpdater(),new NavigationItemsModelUpdater(),new DashboardViewsModelUpdater());
+    }
+
+    private void nonPersistentObjectSpace_ObjectByKeyGetting(object sender, ObjectByKeyGettingEventArgs e) {
+        if (!e.ObjectType.IsAssignableFrom(typeof(Welcome))) return;
+        e.Object = ((IObjectSpace)sender).CreateObject<Welcome>();
+    }
 }
