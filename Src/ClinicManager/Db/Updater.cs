@@ -29,7 +29,7 @@ public class Updater : ModuleUpdater {
             if (ObjectSpace.ModifiedObjects.Any()){
                 CreateClinicRoles();
                 CreateViewFilters();
-                ObjectSpace.CreateMailMergeTemplates();
+               // ObjectSpace.CreateMailMergeTemplates();
                 
             }
             ObjectSpace.CommitChanges();
