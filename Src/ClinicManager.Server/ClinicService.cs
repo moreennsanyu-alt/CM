@@ -17,6 +17,7 @@ using DevExpress.ExpressApp.Security.ClientServer.Wcf;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 using DevExpress.ExpressApp.Win.SystemModule;
 using ClinicManager;
+using ClinicManager.BO;
 using DevExpress.ExpressApp.MiddleTier;
 using System.Configuration;
 using System.Security.AccessControl;
