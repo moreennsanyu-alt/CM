@@ -80,7 +80,8 @@ static void CopyLogs(string appPath, string label) {
         //appContext.GetForm().FillForm(("Password", ""));
         appContext.GetAction("Log In").Execute();
         
-        appContext.Navigate("Employee");
+        
+        Assert.True(appContext.Navigate("Default.Employee"));
 
         appContext.GetAction("New").Execute();
         
