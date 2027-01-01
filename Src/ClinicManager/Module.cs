@@ -61,12 +61,20 @@ public sealed partial class ClinicManagerModule : ModuleBase
             .AddProductReports();
         yield return new Db.Updater(objectSpace, versionFromDB);
     }
-
+private void Application_CustomizeTemplate(object sender, CustomizeTemplateEventArgs e)
+{
+    if (e.Context == TemplateContext.ApplicationWindow && e.Template is Form form)
+    {
+        form.Shown += (_, _) => form.BeginInvoke((Action)(() =>
+            form.WindowState = FormWindowState.Maximized));
+    }
+}
     public override void Setup(XafApplication application)
     {
         base.Setup(application);
         application.CreateCustomUserModelDifferenceStore += Application_CreateCustomUserModelDifferenceStore;
         application.ObjectSpaceCreated += Application_ObjectSpaceCreated;
+        application.CustomizeTemplate += Application_CustomizeTemplate;
     }
 
     public override void CustomizeTypesInfo(ITypesInfo typesInfo)
