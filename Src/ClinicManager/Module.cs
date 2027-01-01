@@ -69,6 +69,16 @@ public sealed partial class ClinicManagerModule : ModuleBase
             application.CreateCustomUserModelDifferenceStore +=
             Application_CreateCustomUserModelDifferenceStore;
         application.ObjectSpaceCreated += Application_ObjectSpaceCreated;
+			
+			application.CustomizeTemplate += (s, e) => {
+    if (e.Template is Form form)
+        form.Shown += (_, __) => form.BeginInvoke((Action)(() => {
+            form.WindowState = FormWindowState.Normal;
+            var area = Screen.FromControl(form).WorkingArea;
+            form.Location = new System.Drawing.Point(
+                area.X + (area.Width - form.Width) / 2,
+                area.Y + (area.Height - form.Height) / 2);
+        }));
     }
 
 	private void Application_ObjectSpaceCreated(object sender, ObjectSpaceCreatedEventArgs e) {
