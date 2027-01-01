@@ -80,7 +80,7 @@ public sealed partial class ClinicManagerModule : ModuleBase
                 area.Y + (area.Height - form.Height) / 2);
         }));
     }
-
+		}
 	private void Application_ObjectSpaceCreated(object sender, ObjectSpaceCreatedEventArgs e) {
 		if(e.ObjectSpace is NonPersistentObjectSpace nonPersistentObjectSpace) {
             nonPersistentObjectSpace.ObjectByKeyGetting += nonPersistentObjectSpace_ObjectByKeyGetting;
