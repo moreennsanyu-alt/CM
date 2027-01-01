@@ -22,14 +22,35 @@ public class CenterMainFormController : WindowController {
     }
 
     private void AttachTemplateEvents(IFrameTemplate template) {
-        if (template is Form && template is ISupportStoreSettings storeSettings) {
+        if (template is not Form form) return;
+
+        form.Shown -= Form_Shown;
+        form.Shown += Form_Shown;
+
+        if (template is ISupportStoreSettings storeSettings) {
             storeSettings.SettingsReloaded -= OnSettingsReloaded;
             storeSettings.SettingsReloaded += OnSettingsReloaded;
         }
     }
 
+    private void Form_Shown(object sender, EventArgs e) {
+        if (sender is Form form) {
+            ApplyBounds(form);
+        }
+    }
+
     private void OnSettingsReloaded(object sender, EventArgs e) {
-        if (sender is not Form form) return;
+        if (sender is Form form) {
+            if (form.IsHandleCreated) {
+                form.BeginInvoke(() => ApplyBounds(form));
+            } else {
+                ApplyBounds(form);
+            }
+        }
+    }
+
+    private static void ApplyBounds(Form form) {
+        if (form.IsDisposed) return;
 
         if (form.WindowState == FormWindowState.Maximized) {
             form.WindowState = FormWindowState.Normal;
@@ -41,15 +62,19 @@ public class CenterMainFormController : WindowController {
         int height = (int)(workingArea.Height * ScreenPercentage);
 
         form.StartPosition = FormStartPosition.Manual;
-        form.Size = new Size(width, height);
-        form.Location = new Point(
+        form.Bounds = new Rectangle(
             workingArea.Left + (workingArea.Width - width) / 2,
-            workingArea.Top + (workingArea.Height - height) / 2
+            workingArea.Top + (workingArea.Height - height) / 2,
+            width,
+            height
         );
     }
 
     protected override void OnDeactivated() {
         Window.TemplateChanged -= Window_TemplateChanged;
+        if (Window.Template is Form form) {
+            form.Shown -= Form_Shown;
+        }
         if (Window.Template is ISupportStoreSettings storeSettings) {
             storeSettings.SettingsReloaded -= OnSettingsReloaded;
         }
