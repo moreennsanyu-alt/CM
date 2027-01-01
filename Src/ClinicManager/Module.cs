@@ -67,7 +67,6 @@ public sealed partial class ClinicManagerModule : ModuleBase
         base.Setup(application);
         application.CreateCustomUserModelDifferenceStore += Application_CreateCustomUserModelDifferenceStore;
         application.ObjectSpaceCreated += Application_ObjectSpaceCreated;
-        application.CustomizeTemplate += Application_CustomizeTemplate;
     }
 
     public override void CustomizeTypesInfo(ITypesInfo typesInfo)
@@ -82,24 +81,9 @@ public sealed partial class ClinicManagerModule : ModuleBase
         updaters.Add(new CloneViewUpdater(), new DataAccessModeUpdater(), new DashboardViewsModelUpdater());
     }
 
-    private void Application_CustomizeTemplate(object sender, CustomizeTemplateEventArgs e)
-    {
-        if (e.Template is Form form)
-        {
-            // BeginInvoke defers centering until after the Shown handlers have run.
-            form.Shown += (_, _) => form.BeginInvoke((Action)(() => CenterForm(form)));
-        }
-    }
+    
 
-    private static void CenterForm(Form form)
-    {
-        form.WindowState = FormWindowState.Normal;
-        var area = Screen.FromControl(form).WorkingArea;
-        form.Location = new System.Drawing.Point(
-            area.X + (area.Width - form.Width) / 2,
-            area.Y + (area.Height - form.Height) / 2);
-    }
-
+    
     private void Application_ObjectSpaceCreated(object sender, ObjectSpaceCreatedEventArgs e)
     {
         if (e.ObjectSpace is NonPersistentObjectSpace nonPersistentObjectSpace)
