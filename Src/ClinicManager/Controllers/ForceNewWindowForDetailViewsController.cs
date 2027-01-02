@@ -1,6 +1,6 @@
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Win;
-using ClinicManager.Module.Attributes;
+using ClinicManager.Attributes;
 
 namespace ClinicManager.Controllers;
 
