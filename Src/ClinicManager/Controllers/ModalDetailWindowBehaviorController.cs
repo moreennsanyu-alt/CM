@@ -8,7 +8,7 @@ using DevExpress.ExpressApp.SystemModule;
 using DevExpress.ExpressApp.Win;
 using DevExpress.ExpressApp.Win.Core;
 using DevExpress.ExpressApp.Win.Templates;
-using ClinicManager.Module.Attributes;
+using ClinicManager.Attributes;
 
 namespace ClinicManager.Controllers;
 
