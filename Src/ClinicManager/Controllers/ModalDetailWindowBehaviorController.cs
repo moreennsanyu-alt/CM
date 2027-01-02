@@ -1,19 +1,19 @@
 using System;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Actions;
 using DevExpress.ExpressApp.SystemModule;
 using DevExpress.ExpressApp.Win;
-using DevExpress.ExpressApp.Win.SystemModule;
-using ClinicManager.Attributes;
+using DevExpress.ExpressApp.Win.Core;
+using DevExpress.ExpressApp.Win.Templates;
+using ClinicManager.Module.Attributes;
 
 namespace ClinicManager.Controllers;
 
 public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
-    private const string DisablePersistenceReason = "OpenInModalWindowAttribute";
     private ModificationsController modificationsController;
-    private FormStateModelSynchronizerController formStateController;
     private OpenInModalWindowAttribute modalAttribute;
 
     protected override void OnActivated() {
@@ -29,20 +29,14 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
             return;
         }
 
-        // 1. Disable XAF's form-state model persistence (X/Y/Width/Height/WindowState)
-        formStateController = Frame.GetController<FormStateModelSynchronizerController>();
-        if (formStateController != null) {
-            formStateController.Active[DisablePersistenceReason] = false;
-        }
-
-        // 2. Size and center the modal window once its Form handle is ready
+        // 1. Disable FormStateModelSynchronizer and position the Form
         if (winWindow.Form != null) {
-            AttachFormPositioning(winWindow.Form);
+            SetupModalForm(winWindow);
         } else {
             winWindow.TemplateChanged += WinWindow_TemplateChanged;
         }
 
-        // 3. Auto-close when clicking "Save" (without affecting "Save and New")
+        // 2. Auto-close when clicking "Save" (without affecting "Save and New")
         modificationsController = Frame.GetController<ModificationsController>();
         if (modificationsController != null) {
             modificationsController.SaveAction.Executed += SaveAction_Executed;
@@ -52,11 +46,26 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
     private void WinWindow_TemplateChanged(object sender, EventArgs e) {
         if (sender is WinWindow winWindow && winWindow.Form != null) {
             winWindow.TemplateChanged -= WinWindow_TemplateChanged;
-            AttachFormPositioning(winWindow.Form);
+            SetupModalForm(winWindow);
         }
     }
 
-    private void AttachFormPositioning(Form form) {
+    private void SetupModalForm(WinWindow winWindow) {
+        // Prevent FormStateModelSynchronizer on XtraFormTemplateBase from saving/loading X/Y/Width/Height
+        if (winWindow.Template is XtraFormTemplateBase templateBase && templateBase.ModelSynchronizationManager != null) {
+            var synchronizers = templateBase.ModelSynchronizationManager.ModelSynchronizableComponents
+                .OfType<FormStateModelSynchronizer>()
+                .ToList();
+
+            foreach (var sync in synchronizers) {
+                sync.Model = null;
+                templateBase.ModelSynchronizationManager.ModelSynchronizableComponents.Remove(sync);
+            }
+        }
+
+        Form form = winWindow.Form;
+        if (form == null) return;
+
         void PositionForm() {
             if (form.IsDisposed) return;
 
@@ -85,9 +94,6 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
     protected override void OnDeactivated() {
         if (Frame is WinWindow winWindow) {
             winWindow.TemplateChanged -= WinWindow_TemplateChanged;
-        }
-        if (formStateController != null) {
-            formStateController.Active.RemoveItem(DisablePersistenceReason);
         }
         if (modificationsController != null) {
             modificationsController.SaveAction.Executed -= SaveAction_Executed;
