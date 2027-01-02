@@ -6,7 +6,7 @@ using DevExpress.Persistent.Base;
 
 namespace ClinicManager.Controllers;
 
-public abstract class CreateNewInNewWindow<TObject> : ViewController
+public abstract class CreateNewInNewWindowViewController<TObject> : ViewController
     where TObject : class
 {
     public SimpleAction CreateAction { get; }
