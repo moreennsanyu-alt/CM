@@ -8,6 +8,7 @@ using DevExpress.Xpo;
 namespace ClinicManager.BO
 {
     [DefaultClassOptions]
+    [OpenInModalWindow]
     public class Employee : Person
     {
         public Employee(Session s) : base(s) { }
