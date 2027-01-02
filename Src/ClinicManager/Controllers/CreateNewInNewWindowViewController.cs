@@ -11,7 +11,7 @@ public abstract class CreateNewInNewWindowViewController<TObject> : ViewControll
 {
     public SimpleAction CreateAction { get; }
 
-    protected CreateNewInNewWindow()
+    protected CreateNewInNewWindowViewController()
     {
         TargetObjectType = typeof(TObject);
 
