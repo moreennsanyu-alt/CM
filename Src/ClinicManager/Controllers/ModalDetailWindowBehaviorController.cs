@@ -4,14 +4,16 @@ using System.Windows.Forms;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Actions;
 using DevExpress.ExpressApp.SystemModule;
-using DevExpress.ExpressApp.Templates;
 using DevExpress.ExpressApp.Win;
+using DevExpress.ExpressApp.Win.SystemModule;
 using ClinicManager.Attributes;
 
 namespace ClinicManager.Controllers;
 
 public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
+    private const string DisablePersistenceReason = "OpenInModalWindowAttribute";
     private ModificationsController modificationsController;
+    private FormStateModelSynchronizerController formStateController;
     private OpenInModalWindowAttribute modalAttribute;
 
     protected override void OnActivated() {
@@ -27,8 +29,11 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
             return;
         }
 
-        // 1. Disable XAF's user model form-state persistence (X/Y/Width/Height/WindowState)
-        DisableFormStatePersistence(winWindow);
+        // 1. Disable XAF's form-state model persistence (X/Y/Width/Height/WindowState)
+        formStateController = Frame.GetController<FormStateModelSynchronizerController>();
+        if (formStateController != null) {
+            formStateController.Active[DisablePersistenceReason] = false;
+        }
 
         // 2. Size and center the modal window once its Form handle is ready
         if (winWindow.Form != null) {
@@ -45,20 +50,9 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
     }
 
     private void WinWindow_TemplateChanged(object sender, EventArgs e) {
-        if (sender is WinWindow winWindow) {
-            DisableFormStatePersistence(winWindow);
-
-            if (winWindow.Form != null) {
-                winWindow.TemplateChanged -= WinWindow_TemplateChanged;
-                AttachFormPositioning(winWindow.Form);
-            }
-        }
-    }
-
-    private static void DisableFormStatePersistence(WinWindow winWindow) {
-        // Prevent the template from reading/writing size & location to Model.User.xafml
-        if (winWindow.Template is ISupportStoreSettings storeSettingsTemplate) {
-            storeSettingsTemplate.NeedStoreSettings = false;
+        if (sender is WinWindow winWindow && winWindow.Form != null) {
+            winWindow.TemplateChanged -= WinWindow_TemplateChanged;
+            AttachFormPositioning(winWindow.Form);
         }
     }
 
@@ -80,19 +74,20 @@ public class ModalDetailWindowBehaviorController : ViewController<DetailView> {
             );
         }
 
-        // Apply immediately before first paint and re-confirm after Shown
         PositionForm();
         form.Shown += (_, _) => form.BeginInvoke((Action)PositionForm);
     }
 
     private void SaveAction_Executed(object sender, ActionBaseEventArgs e) {
-        // Close the modal window right after Save succeeds
         View?.Close();
     }
 
     protected override void OnDeactivated() {
         if (Frame is WinWindow winWindow) {
             winWindow.TemplateChanged -= WinWindow_TemplateChanged;
+        }
+        if (formStateController != null) {
+            formStateController.Active.RemoveItem(DisablePersistenceReason);
         }
         if (modificationsController != null) {
             modificationsController.SaveAction.Executed -= SaveAction_Executed;
